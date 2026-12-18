@@ -136,8 +136,14 @@ if (target) {
   }
 }
 
-// 全景
-await page.evaluate(() => { const p = window.__world.player; p.pos.set(0, 0, 0); p.yaw = Math.PI; p.pitch = 0.5; p.dist = 70; p.snapCamera(); });
+// 全景：從廣場往新站那一側看，相鄰的站要一起入鏡（看得出兩站擠不擠）
+await page.evaluate((id) => {
+  const w = window.__world, p = w.player, list = w.stations.list;
+  const s = w.stations.byId.get(id) || list[list.length - 1];
+  const a = s ? s.angle : 0, r = 96;
+  p.pos.set(Math.sin(a) * r, 0, -Math.cos(a) * r);
+  p.yaw = -a; p.pitch = 0.5; p.dist = 64; p.snapCamera();
+}, target);
 await page.waitForTimeout(1200);
 await page.screenshot({ path: join(SHOTS, `全景_第${info.cls}班.jpg`), type: 'jpeg', quality: 78 });
 await dctx.close();

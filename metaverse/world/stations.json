@@ -1,8 +1,8 @@
 {
   "world": {
     "name": "願城元宇宙",
-    "class": 1,
-    "updated": "2026-12-18 17:00",
+    "class": 2,
+    "updated": "2026-12-18 18:20",
     "artifact": "a7905d45-89db-4027-91b2-671fa11d1e6f"
   },
   "stations": [
@@ -42,6 +42,51 @@
       },
       "built": "2026-12-18",
       "class": 1
+    },
+    {
+      "id": "02-lotus-pavilion",
+      "no": 2,
+      "slot": 1,
+      "name": "蓮花太陽能亭",
+      "glb": "stations/02-lotus-pavilion/model.glb",
+      "asset": "/_blob/6b8a26899aa5af7ca4d6b27307b038c6",
+      "module": "stations/02-lotus-pavilion/station.js",
+      "scale": 1,
+      "origin": [
+        0,
+        -0.77,
+        5
+      ],
+      "pad": false,
+      "plotRadius": 20,
+      "labelY": 14,
+      "blurb": "錦鯉池上的一朵玻璃蓮花。圓形石平台上，花苞底下是一間圓亭，有環形天花燈、木格柵、沙發和盆栽；外面八片船形花瓣，正面再立一片當拱門。左邊一座白石拱橋接上岸。",
+      "play": "從左邊的石拱橋走上甲板，靠近的花瓣會一片一片打開；八片全開，燈環和太陽能板會亮起來。",
+      "rough": "玻璃像鐵絲編的籃子、花苞和花瓣都比原圖瘦尖、荷葉和錦鯉很簡單（3D 建築班〈00_說明〉自己寫的）。原圖的櫻花、中式涼亭、瀑布、松樹這些遠景沒有帶進來。水面、橋頭的岸、池邊的腳印是元宇宙班補的；原模型的花瓣是固定打開的，「合起來再打開」是元宇宙班轉出來的；錦鯉會游也是這邊加的。",
+      "source": {
+        "label": "3D 建築班〈03_蓮花太陽能亭〉",
+        "url": "https://drive.google.com/drive/folders/1Dyjvfqna9uC7lck-YgXOl9t8xFzHC0Xr"
+      },
+      "shot": {
+        "center": [
+          0,
+          -5
+        ],
+        "fromDeg": -34,
+        "toDeg": 38,
+        "fromDist": 31,
+        "toDist": 22,
+        "fromHeight": 2.4,
+        "toHeight": 9.5,
+        "lookHeight": 4.2,
+        "dur": 10
+      },
+      "built": "2026-12-18",
+      "class": 2,
+      "arrive": {
+        "pitch": 0.3,
+        "dist": 9.5
+      }
     }
   ]
 }

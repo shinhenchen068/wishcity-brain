@@ -32,8 +32,10 @@ async function start(saved = {}) {
   const ctx = { scene, world, ui, player, camera };
 
   function arrive(st) {
-    player.pitch = 0.42;
-    player.dist = Math.max(12, Math.min(34, (st.modelSize?.y ?? 14) * 0.9));
+    // 抵達時鏡頭的俯角和距離：站資料可以用 arrive: { pitch, dist } 自己指定（建築高、離得遠的站會需要壓低一點）
+    const a = st.data.arrive || {};
+    player.pitch = a.pitch ?? 0.42;
+    player.dist = a.dist ?? Math.max(12, Math.min(34, (st.modelSize?.y ?? 14) * 0.9));
     player.place(st.arrivePos, st.center);
   }
 
@@ -72,10 +74,12 @@ async function start(saved = {}) {
     ui.closeCard();
     const size = st.modelSize;
     const span = Math.max(size.x, size.z);
-    const base = Math.atan2(st.hotspot.x - st.center.x, st.hotspot.z - st.center.z);   // 從建築看向光圈的方向
     const d = st.data.shot || {};
+    // 鏡頭繞著誰轉：預設是建地中心；建築不在建地正中間的站，用 shot.center: [建地 x, 建地 z] 指到建築上
+    const c = d.center ? st.plot.localToWorld(new THREE.Vector3(d.center[0], 0, d.center[1])) : st.center;
+    const base = Math.atan2(st.hotspot.x - c.x, st.hotspot.z - c.z);   // 從建築看向光圈的方向
     shot = {
-      st, t: 0, dur: d.dur ?? 9,
+      st, c, t: 0, dur: d.dur ?? 9,
       a0: base + THREE.MathUtils.degToRad(d.fromDeg ?? -38), a1: base + THREE.MathUtils.degToRad(d.toDeg ?? 62),
       r0: d.fromDist ?? span * 0.95 + 12, r1: d.toDist ?? span * 0.7 + 9,
       h0: d.fromHeight ?? Math.max(3, size.y * 0.22), h1: d.toHeight ?? Math.max(7, size.y * 0.78),
@@ -144,7 +148,7 @@ async function start(saved = {}) {
       shot.t = Math.min(1, shot.t + dt / shot.dur);
       const u = shot.t, e = u * u * (3 - 2 * u);
       const a = shot.a0 + (shot.a1 - shot.a0) * e, r = shot.r0 + (shot.r1 - shot.r0) * e;
-      const c = shot.st.center;
+      const c = shot.c;
       camera.position.set(c.x + Math.sin(a) * r, 0.3 + shot.h0 + (shot.h1 - shot.h0) * e, c.z + Math.cos(a) * r);
       rideLook.set(c.x, shot.look, c.z);
       camera.lookAt(rideLook);

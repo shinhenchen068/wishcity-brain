@@ -1,8 +1,8 @@
 {
   "world": {
     "name": "願城元宇宙",
-    "class": 2,
-    "updated": "2026-12-18 18:20",
+    "class": 3,
+    "updated": "2026-12-18 19:20",
     "artifact": "a7905d45-89db-4027-91b2-671fa11d1e6f"
   },
   "stations": [
@@ -87,6 +87,51 @@
         "pitch": 0.3,
         "dist": 9.5
       }
+    },
+    {
+      "id": "03-wind-solar-lighthouse",
+      "no": 3,
+      "slot": 2,
+      "name": "風光燈塔",
+      "glb": "stations/03-wind-solar-lighthouse/model.glb",
+      "asset": "/_blob/f89189d63895652820949381756da156",
+      "module": "stations/03-wind-solar-lighthouse/station.js",
+      "scale": 1,
+      "origin": [
+        6,
+        -3,
+        9
+      ],
+      "pad": false,
+      "plotRadius": 41,
+      "labelY": 52,
+      "blurb": "立在岩岬上的一座燈塔，同時收風和收太陽。塔身是下寬上窄的四方錐，四個面貼滿深藍色太陽能板；兩條銀色的螺旋葉片繞著塔身往上轉。塔腳是一間亮著暖光的八角玻璃圓廳，門口一條帶欄杆的步道沿著岩脊走下來。",
+      "play": "沿著岩岬上的步道往上走，塔身的太陽能板會一排一排亮上去；走到圓廳門口，十排全亮，塔頂的燈點亮、兩道光束開始轉。",
+      "rough": "葉片是厚度一樣的霧銀色帶子，不是鏡面金屬；岩石是低多邊形的碎塊；太陽能板的格線粗；圓廳比較方、比較白；步道的欄杆和階梯簡化了（3D 建築班〈00_說明〉自己寫的）。塔的背面和右側、葉片的支撐桿、圓廳室內是那一班猜的。原圖的海、浪花、礁石、天空沒有放進模型。這裡的海面、兩道光束、太陽能板和葉片的光是元宇宙班補的，岩石和草也調亮了；原圖的海在圓廳地面下約 11 m，這裡岩岬只露出約 3 m，其餘在地面以下。葉片不會轉（硬轉會穿過塔角）。",
+      "source": {
+        "label": "3D 建築班〈04_風光燈塔〉",
+        "url": "https://drive.google.com/drive/folders/1DIP6DEXP3JONfhu-jMkiB3_sxiYLIb8g"
+      },
+      "shot": {
+        "center": [
+          -6,
+          -9
+        ],
+        "fromDeg": -30,
+        "toDeg": 40,
+        "fromDist": 70,
+        "toDist": 46,
+        "fromHeight": 5,
+        "toHeight": 24,
+        "lookHeight": 21,
+        "dur": 11
+      },
+      "arrive": {
+        "pitch": -0.12,
+        "dist": 9.5
+      },
+      "built": "2026-12-18",
+      "class": 3
     }
   ]
 }

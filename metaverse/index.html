@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>願城元宇宙</title>
+<meta name="claude:search" content="願城元宇宙：一個可以走進去的 3D 夜空世界。你是一顆小光子，沿著環線月台走到每一棟建築前面，走進金色光圈，鏡頭會繞著那棟建築走一段、播完蓋章，也可以從站單搭環線列車到別站。深色星空、紫粉色光暈，每小時會多一站。別名：願城環線、3D 走讀世界、虛擬小城。">
+<style>
+  :root {
+    --bg: #09090f; --panel: rgba(18, 15, 34, 0.86); --line: rgba(157, 140, 255, 0.28);
+    --text: #f3f0ff; --muted: #b6acd9; --primary: #7c3aed; --accent: #ec4899; --gold: #ffd9a0;
+    --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Zen Hei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-tap-highlight-color: transparent; }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  #hud { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; pointer-events: none; }
+  #hud h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-shadow: 0 0 18px rgba(124, 58, 237, 0.9); }
+  #hud-sub, #hud-stamps { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); text-shadow: 0 1px 6px #000; }
+  #hud-stamps { color: var(--gold); }
+  #btn-stations { pointer-events: auto; flex: none; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(8px); font-size: 14px; font-weight: 600; }
+  #btn-stations:hover { border-color: var(--accent); }
+
+  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 88vw); padding: 16px; background: var(--panel); backdrop-filter: blur(12px); border-left: 1px solid var(--line); transform: translateX(102%); transition: transform 0.28s ease; display: flex; flex-direction: column; z-index: 5; }
+  #panel.open { transform: none; }
+  #panel header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  #panel h2 { margin: 0; font-size: 17px; }
+  #panel p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+  .x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; font-size: 16px; line-height: 1; }
+  #station-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  #station-list li { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid rgba(157, 140, 255, 0.14); }
+  #station-list .no { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 1px solid var(--line); color: var(--muted); }
+  #station-list li.stamped .no { background: var(--gold); color: #2a1c05; border-color: var(--gold); }
+  #station-list .body { flex: 1; min-width: 0; }
+  #station-list strong { display: block; font-size: 15px; }
+  #station-list small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  #station-list button { flex: none; padding: 7px 12px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--primary), var(--accent)); font-size: 13px; font-weight: 600; }
+
+  #hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: 92vw; padding: 8px 16px; border-radius: 999px; background: rgba(9, 9, 15, 0.62); border: 1px solid var(--line); font-size: 13px; color: var(--muted); text-align: center; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  #hint.show { opacity: 1; }
+  #toast { position: fixed; left: 50%; top: 84px; transform: translate(-50%, -8px); padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--accent); font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; z-index: 6; white-space: nowrap; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  #btn-act { position: fixed; right: 22px; bottom: 30px; padding: 16px 22px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--gold), #ffb86b); color: #2a1c05; font-size: 15px; font-weight: 700; box-shadow: 0 0 28px rgba(255, 217, 160, 0.55); z-index: 4; }
+
+  #card { position: fixed; left: 50%; bottom: 0; width: min(520px, 100vw); transform: translate(-50%, 104%); transition: transform 0.3s ease; padding: 20px 20px 24px; border-radius: 20px 20px 0 0; background: var(--panel); backdrop-filter: blur(14px); border: 1px solid var(--line); border-bottom: 0; z-index: 7; }
+  #card.open { transform: translate(-50%, 0); }
+  #card-no { margin: 0; font-size: 12px; letter-spacing: 0.12em; color: var(--gold); }
+  #card-name { margin: 4px 40px 8px 0; font-size: 22px; }
+  #card p { margin: 0 0 8px; font-size: 14px; line-height: 1.7; }
+  #card-play { color: var(--gold); }
+  #card-rough { color: var(--muted); font-size: 12.5px !important; }
+  #card-source { font-size: 12.5px; color: #c9bfff; }
+  #card-close { position: absolute; top: 14px; right: 14px; }
+
+  #stick { position: fixed; left: 22px; bottom: 26px; width: 120px; height: 120px; border-radius: 50%; border: 1px solid var(--line); background: rgba(18, 15, 34, 0.42); display: none; touch-action: none; z-index: 4; }
+  #stick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(255, 217, 160, 0.75); box-shadow: 0 0 18px rgba(255, 217, 160, 0.6); }
+  body.touch #stick { display: block; }
+  body.touch #hint { bottom: 164px; }
+
+  .bar { position: fixed; left: 0; right: 0; height: 11vh; background: #000; z-index: 6; transition: transform 0.5s ease; display: flex; align-items: center; justify-content: center; padding: 0 5vw; }
+  #bar-top { top: 0; transform: translateY(-101%); }
+  #bar-bottom { bottom: 0; transform: translateY(101%); height: 17vh; }
+  body.cine .bar { transform: none; }
+  #cine-text { margin: 0; max-width: 900px; font-size: clamp(14px, 2.1vw, 19px); line-height: 1.7; text-align: center; color: #f3f0ff; letter-spacing: 0.04em; }
+  #cine-skip { position: fixed; right: 16px; top: calc(11vh + 12px); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(9, 9, 15, 0.6); font-size: 13px; color: var(--muted); z-index: 7; display: none; }
+  body.cine #cine-skip { display: block; }
+  body.cine #hud, body.cine #btn-act, body.cine #stick, body.cine #hint { opacity: 0; pointer-events: none; }
+  #hud, #btn-act, #stick { transition: opacity 0.4s; }
+
+  #fade { position: fixed; inset: 0; background: #05050a; opacity: 0; transition: opacity 0.36s; pointer-events: none; z-index: 8; }
+  #fade.on { opacity: 1; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--bg); font-size: 15px; letter-spacing: 0.2em; color: var(--muted); text-align: center; z-index: 9; transition: opacity 0.6s; }
+  #loading.done { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="願城元宇宙 3D 世界"></canvas>
+
+<div id="hud">
+  <div>
+    <h1>願城元宇宙</h1>
+    <p id="hud-sub">願城環線</p>
+    <p id="hud-stamps"></p>
+  </div>
+  <button id="btn-stations" type="button">站單</button>
+</div>
+
+<aside id="panel" aria-label="站單">
+  <header><h2>願城環線 站單</h2><button class="x" id="panel-close" type="button" aria-label="關閉站單">✕</button></header>
+  <p>新的站排在最上面。選一站，環線列車載你過去。</p>
+  <ul id="station-list"></ul>
+</aside>
+
+<div id="hint"></div>
+<div id="toast" role="status"></div>
+<button id="btn-act" type="button" hidden>看看這一站</button>
+
+<section id="card" aria-live="polite">
+  <button class="x" id="card-close" type="button" aria-label="關閉">✕</button>
+  <p id="card-no"></p>
+  <h2 id="card-name"></h2>
+  <p id="card-blurb"></p>
+  <p id="card-play"></p>
+  <p id="card-rough"></p>
+  <a id="card-source" target="_blank" rel="noopener"></a>
+</section>
+
+<div class="bar" id="bar-top"></div>
+<div class="bar" id="bar-bottom"><p id="cine-text"></p></div>
+<button id="cine-skip" type="button">跳過鏡頭</button>
+
+<div id="stick"><div id="stick-knob"></div></div>
+<div id="fade"></div>
+<div id="loading">願城元宇宙 開門中…</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

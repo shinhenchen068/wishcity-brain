@@ -1,0 +1,164 @@
+// 用無頭瀏覽器把世界真的打開一次：有沒有錯誤、每一站的模型到了沒、拍照存證。
+// 用法：node tools/test.mjs [--station <id>] [--shots <資料夾>] [--all]
+//   --station  只細看這一站（預設：最新的一站）
+//   --all      每一站都走一遍
+//   --shots    截圖放哪（預設：班檔/圖）
+import http from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import { extname, join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');   // 雲端機器把 playwright 裝在全域，用 require 才找得到
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const SHOTS = resolve(ROOT, opt('--shots') || '班檔/圖');
+const ALL = args.includes('--all');
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.css': 'text/css' };
+const server = http.createServer(async (req, res) => {
+  try {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (p.endsWith('/')) p += 'index.html';
+    const file = resolve(ROOT, '.' + p);
+    if (!file.startsWith(ROOT)) throw new Error('outside');
+    const buf = await readFile(file);
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    res.end(buf);
+  } catch {
+    res.writeHead(404); res.end('not found');
+  }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}/`;
+
+const problems = [];
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+await mkdir(SHOTS, { recursive: true });
+
+async function open(viewport, tag, isMobile = false) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: isMobile, isMobile });
+  const page = await ctx.newPage();
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`[${tag}] console.error: ${m.text()}`); });
+  page.on('pageerror', (e) => problems.push(`[${tag}] pageerror: ${e.message}`));
+  page.on('requestfailed', (r) => problems.push(`[${tag}] 請求失敗: ${r.url().replace(base, '')}`));
+  page.on('response', (r) => { if (r.status() >= 400) problems.push(`[${tag}] ${r.status()}: ${r.url().replace(base, '')}`); });
+  await page.goto(base, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.__world?.ready, null, { timeout: 30000 });
+  return { ctx, page };
+}
+
+const waitModel = (page, id) => page.waitForFunction((id) => {
+  const s = window.__world.stations.byId.get(id);
+  return s && (s.state === 'ready' || s.state === 'missing');
+}, id, { timeout: 60000 });
+
+// ── 桌機 ──
+const { ctx: dctx, page } = await open({ width: 1440, height: 810 }, '桌機');
+const info = await page.evaluate(() => ({
+  stations: window.__world.stations.list.map((s) => ({ id: s.id, no: s.data.no, name: s.data.name })),
+  newest: window.__world.stations.newest?.id,
+  cls: window.__world.data.world.class,
+}));
+const target = opt('--station') || info.newest;
+const report = { 班次: info.cls, 站數: info.stations.length, 細看: target, 站: [] };
+
+const visit = ALL ? info.stations.map((s) => s.id) : target ? [target] : [];
+for (const id of visit) {
+  await page.evaluate((id) => window.__world.goto(id, true), id);
+  await waitModel(page, id);
+  await page.waitForTimeout(1500);
+  const st = await page.evaluate((id) => {
+    const w = window.__world, s = w.stations.byId.get(id);
+    return {
+      id, state: s.state, hasModule: !!s.module && Object.keys(s.module).length > 0,
+      size: s.modelSize ? [s.modelSize.x, s.modelSize.y, s.modelSize.z].map((v) => +v.toFixed(1)) : null,
+      tris: w.renderer.info.render.triangles, calls: w.renderer.info.render.calls,
+    };
+  }, id);
+  report.站.push(st);
+  if (st.state !== 'ready') problems.push(`[桌機] ${id} 模型沒到：${st.state}`);
+  await page.screenshot({ path: join(SHOTS, `${id}_桌機.jpg`), type: 'jpeg', quality: 78 });
+}
+
+if (target) {
+  // 走進金色光圈、按互動：先播這一站的鏡頭，播完出站卡並蓋章
+  await page.evaluate((id) => {
+    const w = window.__world, s = w.stations.byId.get(id);
+    w.player.place({ x: s.hotspot.x, z: s.hotspot.z }, s.center);
+  }, target);
+  await page.waitForTimeout(400);
+  await page.keyboard.press('e');
+  await page.waitForTimeout(1200);
+  const inShot = await page.evaluate(() => !!window.__world.shot && document.body.classList.contains('cine'));
+  if (!inShot) problems.push('[桌機] 按 E 之後鏡頭沒有開始');
+  for (const [i, wait] of [[1, 1800], [2, 3200]]) {
+    await page.waitForTimeout(wait);
+    await page.screenshot({ path: join(SHOTS, `${target}_鏡頭${i}.jpg`), type: 'jpeg', quality: 78 });
+  }
+  await page.waitForFunction(() => !window.__world.busy, null, { timeout: 30000 });
+  await page.waitForTimeout(600);
+  const card = await page.evaluate(() => ({ open: document.getElementById('card').classList.contains('open'), name: document.getElementById('card-name').textContent, play: document.getElementById('card-play').textContent, stamps: document.getElementById('hud-stamps').textContent }));
+  report.站卡 = card;
+  if (!card.open) problems.push('[桌機] 鏡頭播完之後站卡沒有打開');
+  await page.screenshot({ path: join(SHOTS, `${target}_站卡.jpg`), type: 'jpeg', quality: 78 });
+  await page.keyboard.press('Escape');
+
+  // 這一站自己的玩法檢查：stations/<id>/check.mjs（有才跑）
+  try {
+    const mod = await import(new URL(`../stations/${target}/check.mjs`, import.meta.url).href);
+    report.玩法 = await mod.check({ page, shots: SHOTS, problems, id: target });
+  } catch (e) {
+    if (e.code === 'ERR_MODULE_NOT_FOUND') report.玩法 = '這一站沒有 check.mjs';
+    else problems.push(`[桌機] 玩法檢查出錯：${e.message}`);
+  }
+
+  // 鍵盤走路真的會動
+  const before = await page.evaluate(() => [window.__world.player.pos.x, window.__world.player.pos.z]);
+  await page.keyboard.down('s'); await page.waitForTimeout(700); await page.keyboard.up('s');
+  const after = await page.evaluate(() => [window.__world.player.pos.x, window.__world.player.pos.z]);
+  report.走路位移 = +Math.hypot(after[0] - before[0], after[1] - before[1]).toFixed(2);
+  if (report.走路位移 < 0.5) problems.push('[桌機] 按 S 沒有移動');
+
+  // 有兩站以上就真的搭一次車
+  if (info.stations.length > 1) {
+    const other = info.stations.find((s) => s.id !== target).id;
+    await page.evaluate((id) => window.__world.goto(id, true), other);
+    await page.waitForTimeout(600);
+    await page.evaluate((id) => { window.__world.goto(id, false); }, target);
+    await page.waitForTimeout(2600);
+    await page.screenshot({ path: join(SHOTS, `${target}_搭車中.jpg`), type: 'jpeg', quality: 78 });
+    await page.waitForFunction(() => !window.__world.busy, null, { timeout: 30000 });
+    const d = await page.evaluate((id) => { const w = window.__world, s = w.stations.byId.get(id); return Math.hypot(w.player.pos.x - s.arrivePos.x, w.player.pos.z - s.arrivePos.z); }, target);
+    report.搭車抵達誤差 = +d.toFixed(2);
+    if (d > 1) problems.push('[桌機] 搭車後沒有停在目的站');
+  }
+}
+
+// 全景
+await page.evaluate(() => { const p = window.__world.player; p.pos.set(0, 0, 0); p.yaw = Math.PI; p.pitch = 0.5; p.dist = 70; p.snapCamera(); });
+await page.waitForTimeout(1200);
+await page.screenshot({ path: join(SHOTS, `全景_第${info.cls}班.jpg`), type: 'jpeg', quality: 78 });
+await dctx.close();
+
+// ── 手機大小 ──
+const { ctx: mctx, page: mp } = await open({ width: 390, height: 844 }, '手機', true);
+if (target) {
+  await mp.evaluate((id) => window.__world.goto(id, true), target);
+  await waitModel(mp, target);
+  await mp.waitForTimeout(1500);
+  await mp.screenshot({ path: join(SHOTS, `${target}_手機.jpg`), type: 'jpeg', quality: 78 });
+  await mp.tap('#btn-stations');
+  await mp.waitForTimeout(500);
+  const rows = await mp.locator('#station-list li').count();
+  if (rows !== info.stations.length) problems.push(`[手機] 站單列數 ${rows} ≠ 站數 ${info.stations.length}`);
+  await mp.screenshot({ path: join(SHOTS, `站單_手機.jpg`), type: 'jpeg', quality: 78 });
+}
+await mctx.close();
+
+await browser.close();
+server.close();
+report.問題 = problems;
+console.log(JSON.stringify(report, null, 2));
+process.exit(problems.length ? 1 : 0);

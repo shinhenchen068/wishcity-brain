@@ -1,0 +1,47 @@
+{
+  "world": {
+    "name": "願城元宇宙",
+    "class": 1,
+    "updated": "2026-12-18 17:00",
+    "artifact": "a7905d45-89db-4027-91b2-671fa11d1e6f"
+  },
+  "stations": [
+    {
+      "id": "01-lantern-bridge",
+      "no": 1,
+      "slot": 0,
+      "name": "燈橋",
+      "glb": "stations/01-lantern-bridge/model.glb",
+      "asset": "/_blob/457ed50ba72216864e0a27921848a306",
+      "module": "stations/01-lantern-bridge/station.js",
+      "scale": 1,
+      "origin": [
+        -0.5,
+        0,
+        -7.5
+      ],
+      "pad": false,
+      "plotRadius": 20,
+      "labelY": 12,
+      "blurb": "掛著紙燈籠的木造拱橋。橋頭左邊一座石燈籠、一面空白告示牌、繡球花；橋面上有一顆一顆的小星光。",
+      "play": "走上橋，經過的燈籠會一盞一盞亮起來。",
+      "rough": "橋太平太長、燈籠太多、木頭太新（3D 建築班〈00_說明〉自己寫的）。原圖的對岸小鎮、湖和遠山沒有帶進來；水面和兩岸土丘是元宇宙班補的。",
+      "source": {
+        "label": "3D 建築班〈01_燈橋〉",
+        "url": "https://drive.google.com/drive/folders/1MqVHwbYa9su9k0gZRynFYnmdN1VPvjVB"
+      },
+      "shot": {
+        "fromDeg": 14,
+        "toDeg": 82,
+        "fromDist": 27,
+        "toDist": 25,
+        "fromHeight": 3.2,
+        "toHeight": 9,
+        "lookHeight": 2.4,
+        "dur": 9
+      },
+      "built": "2026-12-18",
+      "class": 1
+    }
+  ]
+}

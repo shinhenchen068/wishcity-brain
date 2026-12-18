@@ -1,0 +1,151 @@
+// 畫面上的字和按鈕：站單、提示、站卡、集章、觸控搖桿。
+import { IS_TOUCH } from './config.js';
+
+const $ = (id) => document.getElementById(id);
+const STAMP_KEY = 'wishcity-metaverse-stamps-v1';
+
+export class UI {
+  constructor({ onRide, onInteract }) {
+    this.onRide = onRide;
+    this.onInteract = onInteract;
+    this.stamps = new Set();
+    try { JSON.parse(localStorage.getItem(STAMP_KEY) || '[]').forEach((id) => this.stamps.add(id)); } catch { /* 沒有儲存空間也照常玩 */ }
+
+    $('btn-stations').addEventListener('click', () => this.togglePanel());
+    $('panel-close').addEventListener('click', () => this.togglePanel(false));
+    $('card-close').addEventListener('click', () => this.closeCard());
+    $('btn-act').addEventListener('click', () => this.onInteract());
+    addEventListener('keydown', (e) => {
+      if (e.key === 'e' || e.key === 'E' || e.key === ' ') { e.preventDefault(); this.onInteract(); }
+      if (e.key === 'm' || e.key === 'M') this.togglePanel();
+      if (e.key === 'Escape') { this.togglePanel(false); this.closeCard(); this.onSkip?.(); }
+    });
+    $('cine-skip').addEventListener('click', () => this.onSkip?.());
+    if (IS_TOUCH) document.body.classList.add('touch');
+  }
+
+  setWorld(meta, stations) {
+    this.total = stations.length;
+    $('hud-sub').textContent = `願城環線 · ${stations.length} 站 · 第 ${meta.class} 班（${meta.updated}）`;
+    const list = $('station-list');
+    list.textContent = '';
+    for (const st of [...stations].sort((a, b) => b.data.no - a.data.no)) {
+      const li = document.createElement('li');
+      li.dataset.id = st.id;
+      const no = document.createElement('span');
+      no.className = 'no';
+      no.textContent = String(st.data.no).padStart(2, '0');
+      const body = document.createElement('div');
+      body.className = 'body';
+      const name = document.createElement('strong');
+      name.textContent = st.data.name;
+      const blurb = document.createElement('small');
+      blurb.textContent = st.data.blurb || '';
+      body.append(name, blurb);
+      const go = document.createElement('button');
+      go.type = 'button';
+      go.textContent = '搭車去';
+      go.addEventListener('click', () => this.onRide(st));
+      li.append(no, body, go);
+      list.append(li);
+    }
+    this._renderStamps();
+  }
+
+  _renderStamps() {
+    $('hud-stamps').textContent = `集章 ${this.stamps.size} / ${this.total ?? 0}`;
+    document.querySelectorAll('#station-list li').forEach((li) => li.classList.toggle('stamped', this.stamps.has(li.dataset.id)));
+  }
+
+  stamp(id) {
+    if (this.stamps.has(id)) return false;
+    this.stamps.add(id);
+    try { localStorage.setItem(STAMP_KEY, JSON.stringify([...this.stamps])); } catch { /* 存不了就只記在這一次 */ }
+    this._renderStamps();
+    return true;
+  }
+
+  togglePanel(open) {
+    const p = $('panel');
+    p.classList.toggle('open', open ?? !p.classList.contains('open'));
+  }
+
+  showCard(st, extra) {
+    const d = st.data;
+    $('card-no').textContent = `願城環線 · 第 ${d.no} 站`;
+    $('card-name').textContent = d.name;
+    $('card-blurb').textContent = d.blurb || '';
+    $('card-play').textContent = extra || d.play || '';
+    $('card-play').hidden = !(extra || d.play);
+    $('card-rough').textContent = d.rough ? `還不像的地方：${d.rough}` : '';
+    $('card-rough').hidden = !d.rough;
+    const src = $('card-source');
+    if (d.source?.url) { src.href = d.source.url; src.textContent = `來源：${d.source.label}`; src.hidden = false; } else src.hidden = true;
+    $('card').classList.add('open');
+  }
+
+  closeCard() { $('card').classList.remove('open'); }
+
+  hint(text) {
+    const h = $('hint');
+    if (h.textContent !== text) h.textContent = text;
+    h.classList.toggle('show', !!text);
+  }
+
+  act(label) {
+    const b = $('btn-act');
+    b.hidden = !label;
+    if (label) b.textContent = label;
+  }
+
+  toast(text, ms = 2600) {
+    const t = $('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(this._toast);
+    this._toast = setTimeout(() => t.classList.remove('show'), ms);
+  }
+
+  fade(on) {
+    const f = $('fade');
+    f.classList.toggle('on', on);
+    return new Promise((r) => setTimeout(r, 380));
+  }
+
+  loaded() { $('loading').classList.add('done'); }
+
+  // 電影模式：上下黑邊＋字幕
+  cine(on, text = '') {
+    document.body.classList.toggle('cine', on);
+    $('cine-text').textContent = on ? text : '';
+  }
+
+  // 觸控搖桿：按住左下角圓盤拖動
+  bindStick(vec) {
+    const base = $('stick'), knob = $('stick-knob');
+    let id = null, cx = 0, cy = 0;
+    const R = 46;
+    const set = (x, y) => {
+      const len = Math.hypot(x, y) || 1;
+      const k = Math.min(1, len / R);
+      vec.set((x / len) * k, (-y / len) * k);
+      knob.style.transform = `translate(${(x / len) * k * R}px, ${(y / len) * k * R}px)`;
+    };
+    base.addEventListener('pointerdown', (e) => {
+      id = e.pointerId;
+      base.setPointerCapture(id);
+      const r = base.getBoundingClientRect();
+      cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+      set(e.clientX - cx, e.clientY - cy);
+    });
+    base.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e.clientX - cx, e.clientY - cy); });
+    const end = (e) => {
+      if (e.pointerId !== id) return;
+      id = null;
+      vec.set(0, 0);
+      knob.style.transform = '';
+    };
+    base.addEventListener('pointerup', end);
+    base.addEventListener('pointercancel', end);
+  }
+}

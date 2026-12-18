@@ -97,7 +97,11 @@ if (target) {
     await page.waitForTimeout(wait);
     await page.screenshot({ path: join(SHOTS, `${target}_鏡頭${i}.jpg`), type: 'jpeg', quality: 78 });
   }
-  await page.waitForFunction(() => !window.__world.busy, null, { timeout: 30000 });
+  // 鏡頭剩下的部分把畫面縮小等（面數多的站無頭瀏覽器算得慢，12 秒的鏡頭在大畫面下等了 30 秒還沒播完）
+  const fullSize = page.viewportSize();
+  await page.setViewportSize({ width: 400, height: 225 });
+  await page.waitForFunction(() => !window.__world.busy, null, { timeout: 60000 });
+  await page.setViewportSize(fullSize);
   await page.waitForTimeout(600);
   const card = await page.evaluate(() => ({ open: document.getElementById('card').classList.contains('open'), name: document.getElementById('card-name').textContent, play: document.getElementById('card-play').textContent, stamps: document.getElementById('hud-stamps').textContent }));
   report.站卡 = card;
@@ -129,7 +133,10 @@ if (target) {
     await page.evaluate((id) => { window.__world.goto(id, false); }, target);
     await page.waitForTimeout(2600);
     await page.screenshot({ path: join(SHOTS, `${target}_搭車中.jpg`), type: 'jpeg', quality: 78 });
-    await page.waitForFunction(() => !window.__world.busy, null, { timeout: 30000 });
+    const rideSize = page.viewportSize();
+    await page.setViewportSize({ width: 400, height: 225 });
+    await page.waitForFunction(() => !window.__world.busy, null, { timeout: 60000 });
+    await page.setViewportSize(rideSize);
     const d = await page.evaluate((id) => { const w = window.__world, s = w.stations.byId.get(id); return Math.hypot(w.player.pos.x - s.arrivePos.x, w.player.pos.z - s.arrivePos.z); }, target);
     report.搭車抵達誤差 = +d.toFixed(2);
     if (d > 1) problems.push('[桌機] 搭車後沒有停在目的站');

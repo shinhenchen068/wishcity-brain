@@ -1,8 +1,8 @@
 {
   "world": {
     "name": "願城元宇宙",
-    "class": 3,
-    "updated": "2026-12-18 19:20",
+    "class": 4,
+    "updated": "2026-12-18 20:20",
     "artifact": "a7905d45-89db-4027-91b2-671fa11d1e6f"
   },
   "stations": [
@@ -132,6 +132,48 @@
       },
       "built": "2026-12-18",
       "class": 3
+    },
+    {
+      "id": "04-canal-bridge-library",
+      "no": 4,
+      "slot": 3,
+      "name": "橋上圖書館",
+      "glb": "stations/04-canal-bridge-library/model.glb",
+      "asset": "/_blob/1daa9336f003e7f2365ce902f248e05d",
+      "module": "stations/04-canal-bridge-library/station.js",
+      "scale": 1,
+      "origin": [
+        6.07,
+        -1.9,
+        -1.15
+      ],
+      "rotY": 32.9,
+      "pad": false,
+      "plotRadius": 20,
+      "labelY": 10,
+      "blurb": "跨在運河上的一條玻璃閱讀長廊。黑色鋼框、整面玻璃、低低的拱形玻璃頂；樓板底下是一道鋼梁，再下面是一座磚拱。後牆是整排書架，四個人各自坐在燈下看書，常春藤從屋頂垂下來。",
+      "play": "從左邊的堤岸走上去，進長廊從這一頭走到那一頭，經過的燈會一盞一盞亮；八盞全亮，外面下起雨。也可以沿著運河從磚拱底下穿過去。",
+      "rough": "整體是乾淨的 3D 色塊感；四個人是素面的人形，沒有臉；玻璃牆太乾淨；書是一本本直立的色塊；常春藤那一大串太整齊（3D 建築班〈00_說明〉自己寫的）。背面、右端、樓板下的鋼格柵是那一班猜的，所有尺寸是從「坐著的人頭頂離地 1.28 m」推的。原圖的運河、兩岸的房子、遠處的小橋、船、樹和雨沒有放進模型。這裡的運河（一片平平的深藍，沒有波紋和倒影）、兩邊的堤岸和坡道、雨、長廊裡的暖光是元宇宙班補的；燈還沒亮時整條長廊先壓暗一半；兩端原本是接進左右兩棟樓的磚牆，這裡沒有樓，把牆收起來當入口。整棟轉了 32.9° 放，讓斜跨的磚拱對齊運河。",
+      "source": {
+        "label": "3D 建築班〈05_橋上圖書館〉",
+        "url": "https://drive.google.com/drive/folders/1tHWp1UVHjMvvDsTHKUevx4MLpV-Dnm9v"
+      },
+      "shot": {
+        "fromDeg": -30,
+        "toDeg": 30,
+        "fromDist": 24,
+        "toDist": 18,
+        "fromHeight": 2.4,
+        "toHeight": 5,
+        "lookHeight": 3.2,
+        "dur": 10
+      },
+      "arrive": {
+        "pitch": 0.3,
+        "dist": 9.5
+      },
+      "built": "2026-12-18",
+      "class": 4
     }
   ]
 }

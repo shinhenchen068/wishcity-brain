@@ -275,12 +275,13 @@ export class Stations {
     this._busy = false;
   }
 
-  // 已經有站的格子。大站用 span（3、5…）把左右鄰格一起佔住，空地輪廓就不會畫進它的建地裡。
+  // 已經有站的格子。大站用 span 把鄰格一起佔住，空地輪廓就不會畫進它的建地裡：
+  // span 3 是左右各多佔一格；跨在兩格中間的站，slot 寫 4.5、span 寫 2（佔第 4、5 格）。
   get builtSlots() {
     const set = new Set();
     for (const s of this.list) {
-      const half = Math.floor((s.data.span ?? 1) / 2);
-      for (let k = -half; k <= half; k++) set.add(((s.data.slot + k) % RING.slots + RING.slots) % RING.slots);
+      const reach = ((s.data.span ?? 1) - 1) / 2 + 1e-6;
+      for (let k = Math.ceil(s.data.slot - reach); k <= Math.floor(s.data.slot + reach); k++) set.add(((k % RING.slots) + RING.slots) % RING.slots);
     }
     return set;
   }

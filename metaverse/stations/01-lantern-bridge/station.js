@@ -3,8 +3,12 @@
 // 模型來自 3D 建築班〈01_燈橋〉。原模型的橋沿 -Z 伸出去 24 公尺，橋頭鋪面在 z=0..10.6。
 // 這裡的座標都用「建地座標」：+Z 朝起點廣場；模型原點 (−0.5, 0, −7.5) 對到建地中心。
 
+import { makeGlints } from '../_shared/glints.js';
+
 const ORIGIN = { x: -0.5, z: -7.5 };          // 要跟 stations.json 的 origin 一致
 const WATER_Y = 0.12;
+const WATER_DIM = 0.3;                          // 水的底色壓到幾成（不反光的材質會被月光照亮，不壓會是一片亮藍）
+const GLINT_K = 0.62;                          // 燈籠全亮時，水面上那片倒影多亮
 const mx = (lx) => lx + ORIGIN.x;              // 建地座標 → 模型座標
 const mz = (lz) => lz + ORIGIN.z;
 
@@ -13,7 +17,7 @@ const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a
 // 橋面頂的高度（模型座標）：兩端 1.0、中間拱到 2.0
 const deckTop = (z) => 1.0 + 1.0 * (1 - ((z + 12) / 12) ** 2);
 
-export function setup({ THREE, station, model, plot, world, ui, player }) {
+export function setup({ THREE, station, model, plot, world, ui, player, camera }) {
   plot.updateWorldMatrix(true, true);
   const group = new THREE.Group();
   plot.add(group);
@@ -22,7 +26,7 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   const RX = 14, RZ = 21.5;
   const water = new THREE.Mesh(
     new THREE.CircleGeometry(1, 72),
-    new THREE.MeshStandardMaterial({ color: 0x0a1630, roughness: 0.12, metalness: 0.85, emissive: 0x16224a, emissiveIntensity: 0.35 })
+    new THREE.MeshLambertMaterial({ color: new THREE.Color(0x0a1630).multiplyScalar(WATER_DIM), emissive: 0x16224a, emissiveIntensity: 0.35 })   // 不用會反光的材質（第 22 班改的）：世界的粉紅補光和光子自己的燈會在水上燒出一道亮直條。橋上圖書館的運河是同一個做法
   );
   water.rotation.x = -Math.PI / 2;
   water.scale.set(RX, RZ, 1);
@@ -107,6 +111,10 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
     return l;
   });
 
+  // 燈籠映在水上：每一盞一片暖光，跟著鏡頭走（水面不反光以後補的）
+  const glintLights = lanterns.map((L) => ({ x: L.c.x, y: L.c.y, z: L.c.z, size: 1.1, k: 0 }));
+  const glints = makeGlints({ THREE, parent: group, y: WATER_Y, ellipse: { cx: 0, cz: 0, rx: RX, rz: RZ }, lights: glintLights, color: 0xffa648 });
+
   let lit = 0, done = false, celebrate = 0;
   const total = lanterns.length;
   const p = new THREE.Vector3();
@@ -114,6 +122,7 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   return {
     lanterns,
     get lit() { return lit; },
+    get water() { return { type: water.material.type, glints: glints.shown }; },
 
     // 玩家腳下的高度：橋面、兩岸土丘，其餘是水面
     heightAt(lx, lz) {
@@ -151,13 +160,15 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
         L.halo.material.opacity = L.glow * 0.42 * flick;
         L.pool.material.opacity = L.glow * (0.22 + celebrate * 0.2);
       }
+      lanterns.forEach((L, i) => { glintLights[i].k = L.glow * GLINT_K * (0.92 + Math.sin(t * 5.3 + L.c.z * 1.7) * 0.08); });
+      glints.update(camera);
       const k = total ? lit / total : 0;
       lights.forEach((l) => { l.intensity = 26 * k; });
       if (celebrate > 0) celebrate = Math.max(0, celebrate - dt * 0.25);
       water.material.emissiveIntensity = 0.35 + k * 0.5 + celebrate * 0.8;
     },
 
-    dispose() { plot.remove(group); },
+    dispose() { glints.dispose(); plot.remove(group); },
   };
 }
 

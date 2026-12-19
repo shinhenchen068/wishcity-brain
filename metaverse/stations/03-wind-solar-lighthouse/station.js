@@ -7,11 +7,15 @@
 //       所以塔軸在建地的 (-6, -9)，圓廳地面在離地 3 m 的地方，岩岬低於那裡 3 m 以上的部分埋在地面下。
 import { terrainHeight } from './terrain.js';
 
+import { makeGlints } from '../_shared/glints.js';
+
 const ORIGIN = { x: 6, y: -3, z: 9 };          // 要跟 stations.json 的 origin 一致
 const RAISE = -ORIGIN.y;                        // 圓廳地面離地多高
 const mx = (lx) => lx + ORIGIN.x;               // 建地座標 → 模型座標
 const mz = (lz) => lz + ORIGIN.z;
 const SEA_Y = 0.1;
+const REFLECT = { hall: [0.3, 0.55], lamp: 0.6 };  // 映在海上的暖光多亮：圓廳的燈（主燈沒點／點了）、塔頂的主燈（點了）
+const WATER_DIM = 0.3;                          // 海的底色壓到幾成（不反光的材質會被月光照亮，不壓會是一片亮藍）
 // 海：橢圓，剛好包住露出地面的岩岬；岩脊的尖端從靠廣場這一側伸出海面，當上岸的地方
 const SEA = { cx: 8, cz: 6, rx: 20, rz: 44 };
 // 步道中心線（量原模型得到的，模型座標 [z, x]）：門口在 z = 8 附近，往廣場方向一路下坡到 z = 43
@@ -47,7 +51,7 @@ function progressAt(lx, lz) {
   return Math.min(1, Math.max(0, (PATH_END - z) / (PATH_END - PATH_TOP)));
 }
 
-export function setup({ THREE, station, model, plot, world, ui, player }) {
+export function setup({ THREE, station, model, plot, world, ui, player, camera }) {
   plot.updateWorldMatrix(true, true);
   const group = new THREE.Group();
   plot.add(group);
@@ -56,7 +60,7 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   // ── 海面 ──
   const sea = new THREE.Mesh(
     new THREE.CircleGeometry(1, 96),
-    new THREE.MeshStandardMaterial({ color: 0x081826, roughness: 0.1, metalness: 0.85, emissive: 0x0d2440, emissiveIntensity: 0.35 })
+    new THREE.MeshLambertMaterial({ color: new THREE.Color(0x081826).multiplyScalar(WATER_DIM), emissive: 0x0d2440, emissiveIntensity: 0.35 })   // 不用會反光的材質（第 22 班改的）：世界的粉紅補光和光子自己的燈會在水上燒出一道亮直條。橋上圖書館的運河是同一個做法
   );
   sea.rotation.x = -Math.PI / 2;
   sea.scale.set(SEA.rx, SEA.rz, 1);
@@ -69,6 +73,14 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   rim.scale.copy(sea.scale);
   rim.position.copy(sea.position).setY(SEA_Y + 0.02);
   group.add(sea, rim);
+  // 燈塔的光映在海上：圓廳的暖光、塔頂的主燈各一片，跟著鏡頭走（海面不反光以後補的）。
+  // 主燈很高（離海面 35 m），倒影照理落在離人很近的地方，海又小，多半落在海外面；圓廳那一片多半落在岩岬底下。
+  // 所以兩片都加 pull：落在海外面就拉回海邊以內（不是真的倒影位置，是為了海上看得到一點燈影）。
+  const glintLights = [
+    { x: 0 - ORIGIN.x, y: 5.6 + RAISE, z: 5 - ORIGIN.z, size: 3.6, k: 0, pull: 0.8 },
+    { x: 0 - ORIGIN.x, y: LAMP_Y + RAISE, z: 0 - ORIGIN.z, size: 3.0, k: 0, pull: 0.8 },
+  ];
+  const glints = makeGlints({ THREE, parent: group, y: SEA_Y, ellipse: { cx: SEA.cx - ORIGIN.x, cz: SEA.cz - ORIGIN.z, rx: SEA.rx, rz: SEA.rz }, lights: glintLights, color: 0xffc27a });
 
   // ── 材質：夜裡岩石和草太黑，調亮；主燈先關著；太陽能板改成可以一排一排亮 ──
   const uLit = { value: 0 };
@@ -157,6 +169,7 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
 
   return {
     get rows() { return rows; },
+    get water() { return { type: sea.material.type, hall: +glintLights[0].k.toFixed(3), lamp: +glintLights[1].k.toFixed(3), glints: glints.shown }; },
     get lit() { return done; },
     get settled() { return Math.abs(uLit.value - rows) < 0.05 && (!done || shine > 0.9); },
     total: PANEL.rows,
@@ -195,10 +208,13 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
       if (done) beams.rotation.y += dt * 0.42;
       bladeMats.forEach((m) => { m.emissiveIntensity = 0.12 * shine * (0.7 + 0.3 * Math.sin(t * 2.1)); });
       sea.material.emissiveIntensity = 0.35 + shine * 0.3 + celebrate * 0.5;
+      glintLights[0].k = (REFLECT.hall[0] + (REFLECT.hall[1] - REFLECT.hall[0]) * shine) * breathe;
+      glintLights[1].k = (REFLECT.lamp * shine + celebrate * 0.15) * breathe;
+      glints.update(camera);
       if (celebrate > 0) celebrate = Math.max(0, celebrate - dt * 0.25);
       dotMat.opacity = done ? 0.3 : 0.78 + Math.sin(t * 2.2) * 0.2;
     },
 
-    dispose() { plot.remove(group); },
+    dispose() { glints.dispose(); plot.remove(group); },
   };
 }

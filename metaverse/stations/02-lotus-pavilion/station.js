@@ -4,6 +4,8 @@
 // 「合起來」的樣子是元宇宙班把每片花瓣繞著根部往上轉出來的，不是 3D 建築班做的。
 // 這裡的座標都用「建地座標」：+Z 朝起點廣場；模型原點（石平台圓心、甲板面）對到建地的 (0, 0.77, -5)。
 
+import { makeGlints } from '../_shared/glints.js';
+
 const ORIGIN = { x: 0, y: -0.77, z: 5 };      // 要跟 stations.json 的 origin 一致
 const DECK_Y = -ORIGIN.y;                      // 甲板面在世界裡的高度
 const WATER_Y = 0.12;                          // 水面（模型裡的 y = -0.65，剛好在睡蓮葉下面一點）
@@ -12,6 +14,8 @@ const mz = (lz) => lz + ORIGIN.z;
 
 const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
+const REFLECT = 0.5;                           // 八片全開時，亭子的燈映在水上那片暖光多亮
+const WATER_DIM = 0.3;                         // 水的底色壓到幾成（不反光的材質會被月光照亮，不壓會是一片亮藍）
 // 水池：橢圓，圓心在模型 (0.5, 5)
 const POND = { cx: 0.5, cz: 5, rx: 14, rz: 18 };
 // 石拱橋（量原模型得到的）：中心、主軸（岸 → 平台）、半長、半寬；橋面中間比兩端高 0.93
@@ -50,7 +54,7 @@ function heightAt(lx, lz) {
   return h;
 }
 
-export function setup({ THREE, station, model, plot, world, ui, player }) {
+export function setup({ THREE, station, model, plot, world, ui, player, camera }) {
   plot.updateWorldMatrix(true, true);
   const group = new THREE.Group();
   plot.add(group);
@@ -58,7 +62,7 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   // ── 水池 ──
   const water = new THREE.Mesh(
     new THREE.CircleGeometry(1, 72),
-    new THREE.MeshStandardMaterial({ color: 0x0a1a2e, roughness: 0.1, metalness: 0.85, emissive: 0x12264a, emissiveIntensity: 0.35 })
+    new THREE.MeshLambertMaterial({ color: new THREE.Color(0x0a1a2e).multiplyScalar(WATER_DIM), emissive: 0x12264a, emissiveIntensity: 0.35 })   // 不用會反光的材質（第 22 班改的）：世界的粉紅補光和光子自己的燈會在水上燒出一道亮直條。橋上圖書館的運河是同一個做法
   );
   water.rotation.x = -Math.PI / 2;
   water.scale.set(POND.rx, POND.rz, 1);
@@ -71,6 +75,9 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   rim.scale.copy(water.scale);
   rim.position.copy(water.position).setY(WATER_Y + 0.02);
   group.add(water, rim);
+  // 亭子的燈映在水上：一片暖光，跟著鏡頭走，花瓣開得越多越亮（水面不反光以後補的）
+  const glintLights = [{ x: 0 - ORIGIN.x, y: DECK_Y + 2.9, z: 0 - ORIGIN.z, size: 4.2, k: 0 }];
+  const glints = makeGlints({ THREE, parent: group, y: WATER_Y, ellipse: { cx: POND.cx - ORIGIN.x, cz: POND.cz - ORIGIN.z, rx: POND.rx, rz: POND.rz }, lights: glintLights, color: 0xffb561 });
 
   // ── 橋頭的岸 ──
   const bank = new THREE.Mesh(
@@ -160,6 +167,7 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
   return {
     petals,
     get opened() { return opened; },
+    get water() { return { type: water.material.type, reflect: +glintLights[0].k.toFixed(3), glints: glints.shown }; },
     get settled() { return petals.every((P) => (P.open ? P.k > 0.995 : P.k < 0.005)); },
     heightAt,
 
@@ -197,6 +205,8 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
       glow.material.opacity = (0.1 + 0.3 * shine + celebrate * 0.2) * breathe;
       panelMats.forEach((m) => { m.emissiveIntensity = 0.5 * shine * (0.85 + Math.sin(t * 0.9) * 0.15); });
       water.material.emissiveIntensity = 0.35 + shine * 0.45 + celebrate * 0.7;
+      glintLights[0].k = (REFLECT * shine + celebrate * 0.2) * breathe;
+      glints.update(camera);
       if (celebrate > 0) celebrate = Math.max(0, celebrate - dt * 0.25);
       dotMat.opacity = done ? 0.3 : 0.78 + Math.sin(t * 2.2) * 0.2;
       if (koiRig) {
@@ -206,6 +216,6 @@ export function setup({ THREE, station, model, plot, world, ui, player }) {
       }
     },
 
-    dispose() { plot.remove(group); },
+    dispose() { glints.dispose(); plot.remove(group); },
   };
 }

@@ -23,6 +23,7 @@ export async function check({ page, shots, problems, id }) {
       return w.player.y;
     };
     const total = m.total, before = m.rows;
+    const waterBefore = m.water;
     // 在平地上、光圈附近橫著走一段：這時候不該亮
     for (let i = 0; i <= 10; i++) await step(-12 + 24 * (i / 10), 43.5);
     const onGround = m.rows;
@@ -50,7 +51,7 @@ export async function check({ page, shots, problems, id }) {
     w.player.place({ x: at.x, z: at.z }, look);
     w.player.pitch = -0.1; w.player.dist = 20; w.player.snapCamera();
     await new Promise((r) => setTimeout(r, 1200));
-    return { total, before, onGround, after, seen, lit: m.lit, settled: m.settled, midY: +midY.toFixed(2), maxY: +maxY.toFixed(2), doorY: +doorY.toFixed(2) };
+    return { total, before, onGround, after, seen, lit: m.lit, settled: m.settled, waterBefore, water: m.water, midY: +midY.toFixed(2), maxY: +maxY.toFixed(2), doorY: +doorY.toFixed(2) };
   }, id);
   if (out.total !== 10) problems.push(`[燈塔] 太陽能板排數是 ${out.total}，不是 10`);
   if (out.before !== 0 || out.onGround !== 0) problems.push(`[燈塔] 還沒上步道就亮了 ${Math.max(out.before, out.onGround)} 排`);
@@ -58,8 +59,24 @@ export async function check({ page, shots, problems, id }) {
   if (out.seen.length < 6) problems.push(`[燈塔] 太陽能板不是一排一排亮的（看到的排數變化：${out.seen.join('→')}）`);
   if (!out.lit) problems.push('[燈塔] 十排全亮了燈卻沒點著');
   if (!out.settled) problems.push('[燈塔] 等了 8 秒燈還沒亮到位');
+  if (out.water?.type !== 'MeshLambertMaterial') problems.push(`[燈塔] 海面還是會反光的材質（${out.water?.type}）`);
+  if (!(out.waterBefore?.hall > 0.2 && out.waterBefore?.hall < 0.4 && out.waterBefore?.lamp === 0)) problems.push(`[燈塔] 主燈沒點的時候，海上應該只有圓廳那一片燈影（圓廳 ${out.waterBefore?.hall}、主燈 ${out.waterBefore?.lamp}）`);
+  if (!(out.water?.lamp > 0.3 && out.water?.hall > 0.45)) problems.push(`[燈塔] 主燈點了，海上的燈影沒有變亮（圓廳 ${out.water?.hall}、主燈 ${out.water?.lamp}）`);
   if (out.midY < 0.8 || out.midY > 2.2) problems.push(`[燈塔] 走在步道中段的高度不對（${out.midY}，應該在 1.4 上下）`);
   if (Math.abs(out.doorY - 3) > 0.25) problems.push(`[燈塔] 站在圓廳門口的高度不對（${out.doorY}，應該是 3）`);
   await page.screenshot({ path: join(shots, `${id}_玩法_點燈之後.jpg`), type: 'jpeg', quality: 80 });
+
+  // 從海的東邊高處往燈塔看：圓廳的燈影應該落在海上（主燈太高，倒影落在海外面，這個角度看不到）
+  out.seaView = await page.evaluate(async (id) => {
+    const w = window.__world, s = w.stations.byId.get(id), V = w.camera.position.constructor;
+    // 人站在海的東邊、臉朝西南：鏡頭在東北邊的高處，「鏡頭 → 燈塔」這條線從人的北邊過，燈影不會被光子自己蓋住
+    const at = s.plot.localToWorld(new V(20, 0, -5)), look = s.plot.localToWorld(new V(-6, 0, -30));
+    w.player.place({ x: at.x, z: at.z }, look);
+    w.player.pitch = 0.6; w.player.dist = 30; w.player.snapCamera();
+    await new Promise((r) => setTimeout(r, 1200));
+    return s.module.water.glints;
+  }, id);
+  if (!(out.seaView?.length >= 1)) problems.push('[燈塔] 從海的東邊高處看，海上一片燈影都沒有');
+  await page.screenshot({ path: join(shots, `${id}_玩法_從海上看燈影.jpg`), type: 'jpeg', quality: 80 });
   return out;
 }

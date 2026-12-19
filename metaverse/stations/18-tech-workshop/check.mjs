@@ -110,8 +110,10 @@ export async function check({ page, shots, problems, id }) {
     r.entry = { y: await T.y(), here: T.hereId() };
     await T.go(0, 7.2); await T.wait(300);
     r.straight = { state: m.state, y: await T.y(), riding: m.riding, pos: T.pos() };
-    await T.go(24, 7.2); await T.go(24, 0); r.offPad = { y: await T.y(), here: T.hereId(), state: m.state };
-    await T.go(24, 9); await T.go(8.5, 9); await T.wait(200);
+    // 地台外面：本來走到 (24, 0)，第 19 班在隔壁第 22 格放了曉光號以後，那裡變成它的地台（高 0.24、算它的站）。
+    // 改走到 (10, 23)：離自己的中心 25.1 m（地台外面、還算這一站），離曉光號的中心 30.4 m（它管到 28 m，不算它的站）。
+    await T.go(10, 23); r.offPad = { y: await T.y(), here: T.hereId(), state: m.state };
+    await T.go(8.5, 9); await T.wait(200);
     r.before = T.snap();
     return r;
   }, id);
@@ -267,7 +269,7 @@ export async function check({ page, shots, problems, id }) {
   P(!sp.liftOnRoof && sp.landOnRoof && near(sp.landY, 11.2, 0.001) && sp.domeIn && sp.domeOnRoof && near(sp.domeY, 11.5, 0.001) && sp.zonesOnRoof.every((b) => !b) && sp.liftInZone.every((b) => !b), `光圈、落點、圓頂、六面的範圍擺的位置不對：${JSON.stringify(sp)}`);
   P(near(first.entry.y, 0, 0.03) && first.entry.here === id, `站前的地面不對：${JSON.stringify(first.entry)}`);
   P(first.straight.state === '0000000' && !first.straight.riding && near(first.straight.y, PADY, 0.03), `從正面直直走到門口附近就亮了、或被托走了：${JSON.stringify(first.straight)}`);
-  P(near(first.offPad.y, 0, 0.03) && first.offPad.state === '0000000', `地台外面的地面不對：${JSON.stringify(first.offPad)}`);
+  P(near(first.offPad.y, 0, 0.03) && first.offPad.here === id && first.offPad.state === '0000000', `地台外面的地面不對：${JSON.stringify(first.offPad)}`);
   P(first.before.state === '0000000' && first.before.level === 0, `開始繞之前就有東西亮了：${JSON.stringify(first.before)}`);
 
   const steps = [...second.steps, ...second.steps2];

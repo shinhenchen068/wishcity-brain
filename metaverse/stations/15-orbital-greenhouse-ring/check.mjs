@@ -1,6 +1,8 @@
 // 軌道溫室環的玩法檢查：量地面、走進地台中央的光圈被托進環裡（離建地一百多公尺、在世界邊界外面）、
 // 環裡往圓心／往外走會被擋回來、真的按鍵走路不會被世界邊界拉回去、順時針走一整圈（八段一段一段亮、
 // 走到離建地最遠的對面腳下還是這一站在算）、走進環裡的光圈回地面、再上去一次以後被搬走就放人。
+// 第 25 班加的兩件：「抬頭看…」的提示要走上地台才跳（離建地中心 17.2 m、22 m 都不跳）；
+// 人在環裡把鏡頭拉到 45 m，鏡頭要被留在管子裡（退到管壁外面整個畫面是白的）。
 // 環上的位置用「半徑 r、方位角 deg」記（0 在正北、俯視順時針），世界座標 = (r·sin deg, −r·cos deg)。
 import { join } from 'node:path';
 
@@ -90,8 +92,14 @@ export async function check({ page, shots, problems, id }) {
     out.center = [+s.center.x.toFixed(1), +s.center.z.toFixed(1)];
     out.path = [0, 0.2, 0.4, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 1].map((e) => [e, ...m.pathAt(e)]);
     out.floor = [254, 260, 266, 272, 278, 284, 290, 293].map((r) => [r, m.floorAt(0, -r), m.floorAt(r, 0), m.floorAt(r * 0.7071, r * 0.7071)]);
+    // 提示：走上地台（離建地中心 16 m 以內）才跳。蛛行機那條引導線離這裡最近 17.2 m，不該跳
+    out.hint = { range: m.hint, told0: m.told };
+    await T.step(17.2, 0); await T.frame(); out.hint.side = m.told;
+    T.here = null;
     // 地台上：地面，腳下是這一站
-    await T.go(0, 22); await T.go(0, 12); out.groundY = await T.y(); out.groundHere = here();
+    await T.go(0, 22); await T.frame(); out.hint.at22 = m.told;
+    await T.go(0, 12); await T.frame(); out.hint.onPad = m.told;
+    out.groundY = await T.y(); out.groundHere = here();
     // 放回地面的落點：不該把人托上去
     await T.go(m.lift.land[0], m.lift.land[1]); await T.wait(300); out.atLand = { riding: m.riding, aboard: m.aboard };
     // 走進地台中央的光圈
@@ -150,7 +158,8 @@ export async function check({ page, shots, problems, id }) {
 
   // 順時針走一整圈：每 45° 記一次
   const lap = [];
-  const NAMES = { 315: '走進第二段', 0: '走到正北', 90: '走到正東', 180: '走到對面_離建地最遠' };
+  const NAMES = { 315: '走進第二段', 0: '走到正北', 90: '走到正東', 180: '走到正南' };      // 離建地最遠的是正東（建地在正西）
+  const pull = {};
   for (let deg = 315; deg <= 585; deg += 45) {
     const rec = await page.evaluate(async ({ id, deg }) => {
       const w = window.__world, s = w.stations.byId.get(id), m = s.module, T = window.__ph;
@@ -167,7 +176,24 @@ export async function check({ page, shots, problems, id }) {
       if (deg % 360 === 315) { await look(W(270, 300), 0.5, 24); await shot(`${name}_回頭看`, 1800); }
       else if (deg % 360 === 0) { await look(W(0, 0), 0.45, 24); await shot(`${name}_往城市看`, 1800); }
       else if (deg % 360 === 90) { await look(W(270, 60), 0.5, 22); await shot(`${name}_沿著園地往回看`, 1800); }
-      else { await look(W(0, 0), 0.45, 26); await shot(`${name}_往城市看`, 1800); }
+      else {
+        // 第 16–24 班這一張是「往城市看、鏡頭離 26 m」，鏡頭退到管壁外面，拍出來一整片灰白。換成沿著園地往回看
+        await look(W(270, 215), 0.5, 22); await shot(`${name}_沿著園地往回看`, 1800);
+        // 鏡頭拉到 45 m，放在人的外側（看圓心）和內側（看外面）：都要被留在管子裡
+        for (const [key, to] of [['outer', W(0, 0)], ['inner', W(600, 184)]]) {
+          const before = await page.evaluate((id) => window.__world.stations.byId.get(id).module.camPulls, id);
+          await look(to, 0.45, 45);
+          await page.waitForTimeout(2500);
+          pull[key] = await page.evaluate(({ id, before }) => {
+            const w = window.__world, m = w.stations.byId.get(id).module, c = w.camera.position, p = w.player;
+            return { off: m.camOff(), pulls: m.camPulls - before, above: m.camAbove(), clear: m.clear, limit: m.cam.inside,
+              fromHead: +Math.hypot(c.x - p.pos.x, c.y - (p.y + 1.7 + p.dist * 0.06), c.z - p.pos.z).toFixed(1), want: p.dist };
+          }, { id, before });
+          await page.waitForTimeout(600);
+          await page.screenshot({ path: join(shots, `${id}_玩法_${name}_鏡頭拉到45m_在人的${key === 'outer' ? '外側' : '內側'}.jpg`), type: 'jpeg', quality: 80 });
+        }
+        await look(W(0, 0), 0.45, 22);
+      }
       await small();
     }
   }
@@ -237,6 +263,10 @@ export async function check({ page, shots, problems, id }) {
   if (!(first.rings0[0] && !first.rings0[1])) bad(`一開始光圈顯示不對：${first.rings0}`);
   if (first.floor.some((row) => row.slice(1).some((h) => h == null))) bad(`園地有量不到高度的地方：${JSON.stringify(first.floor)}`);
   if (!near(first.groundY, 0, 0.05) || first.groundHere !== id) bad(`地台上不對：高 ${first.groundY}、腳下是 ${first.groundHere}`);
+  const H = first.hint;
+  if (H.range !== 16) bad(`提示的範圍該是 16 m，量到 ${H.range}`);
+  if (H.told0) bad('檢查還沒開始，「抬頭看…」的提示就已經跳過了（到站、蓋章那幾步不該走上地台）');
+  else if (H.side || H.at22 || !H.onPad) bad(`提示跳的地方不對（離中心 17.2 m：${H.side}、22 m：${H.at22}，都該是 false；走上地台：${H.onPad}，該是 true）`);
   if (first.atLand.riding || first.atLand.aboard) bad('站在放回地面的落點就被托上去了');
   if (!first.ridingUp) bad('走進地台中央的光圈沒有被托上去');
   if (!(first.holdingRide[0] && first.holdingRide[1])) bad(`被托上去的時候沒有把人扣住：${first.holdingRide}`);
@@ -264,6 +294,13 @@ export async function check({ page, shots, problems, id }) {
     if (q.fromCenter < 255) bad(`走到 ${q.deg}° 的時候被拉回世界邊界裡：離圓心 ${q.fromCenter}`);
     if (q.camAbove != null && q.camAbove < 1.7) bad(`走到 ${q.deg}° 的時候鏡頭掉到草坡底下：高出草坡 ${q.camAbove}`);
   });
+  for (const key of ['outer', 'inner']) {
+    const q = pull[key];
+    if (!q) { bad(`沒有量到鏡頭拉遠（${key}）`); continue; }
+    if (!(q.pulls > 0 && q.off <= q.limit + 0.3 && q.fromHead >= 3.9 && q.fromHead < q.want - 5)) bad(`鏡頭拉到 45 m（${key}）沒有被留在管子裡：${JSON.stringify(q)}`);
+    if (q.above != null && q.above < 1.7) bad(`鏡頭拉回來以後掉到草坡底下（${key}）：${JSON.stringify(q)}`);
+    if (!(q.clear > q.fromHead && q.clear < q.fromHead + 4)) bad(`鏡頭拉回來以後，樹要清到哪裡沒有跟著改（${key}）：${JSON.stringify(q)}`);
+  }
   const far = lap.find((q) => q.deg === 90);
   if (!(far && far.toPlot > 380)) bad(`走到正東（離建地最遠的那一頭）應該離建地 400 m 左右：${far?.toPlot}`);
   if (!(doneState.count === 8 && doneState.done && doneState.state === '11111111' && doneState.glow.every((g) => g === 1) && doneState.all === 1)) bad(`走完一圈沒有全亮：${JSON.stringify(doneState)}`);
@@ -280,5 +317,5 @@ export async function check({ page, shots, problems, id }) {
   if (M.here != null || !near(M.y, 0, 0.05)) bad(`被搬到廣場以後腳下不對：腳下 ${M.here}、高 ${M.y}`);
   if (!(M.count === 8 && M.done)) bad(`被搬走以後亮過的不見了：${M.state}`);
 
-  return { first, landed, walk, key: { before: keyBefore, after: keyAfter }, lap, doneState, down, again };
+  return { first, landed, walk, key: { before: keyBefore, after: keyAfter }, lap, pull, doneState, down, again };
 }

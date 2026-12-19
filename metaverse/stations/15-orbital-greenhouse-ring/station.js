@@ -16,7 +16,8 @@ export const LAND = { r: 264, deg: 274 };               // 托上去的落點：
 export const DOWN = { r: 262, deg: 266, ringR: 1.6 };   // 回地面的光圈：同一道鋼箍的另一側
 export const PATH = { ctrlR: 205, ctrlUp: 66, time: 7 };        // 托上去的弧線：先往上拱過管子的內側上緣，再從玻璃罩那一面落進園地
 export const DIM = { lamp: 0.06, lampBody: 0.22, garden: 0.24, gardenLit: 0.6, glow: 0.1 };      // 還沒亮的那一段：燈的光剩不到一成、燈面壓到兩成、園地壓到兩成半；亮了的園地是六成再自己加一點光（原色在夜裡的月光下會白成一片）
-export const CAM = { clear: 2.5, above: 1.8, dist: 11, pitch: 0.3 };      // 人在環裡：鏡頭和人之間的樹不畫（多清 2.5 m）、鏡頭至少比草坡高 1.8 m；剛進環的鏡頭距離和俯角
+export const CAM = { clear: 2.5, above: 1.8, dist: 11, pitch: 0.3, inside: 25, near: 4 };      // 人在環裡：鏡頭和人之間的樹不畫（多清 2.5 m）、鏡頭至少比草坡高 1.8 m；剛進環的鏡頭距離和俯角；鏡頭離管中心線最多 25 m（管子半徑 27：試拍 26 m 還看得到，27 m 起鋼箍和玻璃框的白色開始擋，29 m 整個畫面是白的）、拉回來的時候離人至少 4 m
+export const HINT = 16;                                 // 走上地台（半徑 16 m）才跳「抬頭看…」的提示。原本是 30 m：隔壁天文台的露台、蛛行機那條引導線（離這裡最近 17.2 m）都在裡面
 
 const rad = (d) => d * Math.PI / 180;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -185,7 +186,8 @@ float ringLit() {
   let aboard = false, ride = null, last = null, lastOk = null, lastY = 0;
   let ups = 0, downs = 0, pulled = 0, carried = 0, told = false, toldIn = false;
   const p = new THREE.Vector3(), v = new THREE.Vector3(), c = new THREE.Vector3();
-  let camLifts = 0;
+  const head = new THREE.Vector3(), far = new THREE.Vector3();
+  let camLifts = 0, camPulls = 0;
   const moveToModel = (mx, mz) => { v.set(mx - ORIGIN.x, 0, mz - ORIGIN.z); plot.localToWorld(v); player.pos.x = v.x; player.pos.z = v.z; };
   const hold = (on) => { station.carry = on; player.unbound = on; };       // 人在天上的時候：腳下高度交給這一站、世界邊界先不擋
   const release = () => { aboard = false; ride = null; hold(false); };
@@ -203,14 +205,35 @@ float ringLit() {
     downRing.visible = aboard && !ride;
     U.clear.value = aboard || ride ? player.dist + CAM.clear : 0;
   };
-  // 人在環裡：鏡頭不要掉到草坡底下（人的鏡頭已經擺好了，主程式先算人、再算站）
+  // 管子的橫切面上，世界座標的一點離管中心線多遠（管壁在 27 m）
+  const tubeOff = (w) => {
+    c.copy(station.toLocal(w));
+    return Math.hypot(Math.hypot(c.x + ORIGIN.x, c.z + ORIGIN.z) - TUBE.r, w.y - Y0);
+  };
+  // 人在環裡：鏡頭不要退到管壁外面、不要掉到草坡底下（人的鏡頭已經擺好了，主程式先算人、再算站）
   const liftCamera = () => {
+    let moved = false;
+    head.set(player.pos.x, player.y + 1.7 + player.dist * 0.06, player.pos.z);       // 鏡頭看的那一點（跟 src/player.js 一樣）
+    // 一、滾輪拉遠、鏡頭又在人的內側或外側，就會退到管壁外面：外面是鋼箍和玻璃框，整個畫面一片白。
+    //     沿著「人 → 鏡頭」這條線拉回管子裡（順著園地的方向拉遠不受影響：管子彎得很慢）
+    if (tubeOff(camera.position) > CAM.inside) {
+      far.copy(camera.position);
+      let lo = Math.min(1, CAM.near / Math.max(0.01, far.distanceTo(head))), hi = 1;
+      for (let i = 0; i < 10; i++) {
+        const mid = (lo + hi) / 2;
+        camera.position.lerpVectors(head, far, mid);
+        if (tubeOff(camera.position) > CAM.inside) hi = mid; else lo = mid;
+      }
+      camera.position.lerpVectors(head, far, lo);
+      moved = true; camPulls++;
+    }
+    // 二、鏡頭掉到草坡底下：抬上來
     c.copy(station.toLocal(camera.position));
     const f = floorAt(c.x + ORIGIN.x, c.z + ORIGIN.z);
-    if (f == null || camera.position.y >= Y0 + f + CAM.above) return;
-    camera.position.y = Y0 + f + CAM.above;
-    camera.lookAt(player.pos.x, player.y + 1.7 + player.dist * 0.06, player.pos.z);
-    camLifts++;
+    if (f != null && camera.position.y < Y0 + f + CAM.above) { camera.position.y = Y0 + f + CAM.above; moved = true; camLifts++; }
+    if (!moved) return;
+    camera.lookAt(head);
+    U.clear.value = camera.position.distanceTo(head) + CAM.clear;      // 樹要清到哪裡，照鏡頭真的離人多遠算
   };
   paint(0, 0);
 
@@ -232,6 +255,11 @@ float ringLit() {
     get ringsShown() { return [liftRing.visible, downRing.visible]; },
     alt: +Y0.toFixed(2),
     get camLifts() { return camLifts; },
+    get camPulls() { return camPulls; },
+    get told() { return told; },
+    hint: HINT,
+    // 檢查用：鏡頭現在離管中心線多遠
+    camOff() { return +tubeOff(camera.position).toFixed(2); },
     get clear() { return +U.clear.value.toFixed(2); },
     parts: { floorTris, floorCells, lamps: kinds.lamp, grass: kinds.grass, trees: kinds.tree, patched: patched.length },
     lift: LIFT, land: LAND, down: DOWN, walk: WALK, tube: TUBE, origin: ORIGIN, dim: DIM, cam: CAM,
@@ -310,7 +338,7 @@ float ringLit() {
       } else {
         if (Math.hypot(p.x - LIFT.ring[0], p.z - LIFT.ring[1]) < LIFT.r) {
           startRide(curveOf([p.x, p.z, 0], landL), true);
-        } else if (!told && !done && Math.hypot(p.x, p.z) < 30) {
+        } else if (!told && !done && Math.hypot(p.x, p.z) < HINT) {
           told = true;
           ui.toast('抬頭看：軌道溫室環繞在城市上空一整圈。走進地台中央那一圈琥珀色的光，光會把你托進環裡', 6400);
         }

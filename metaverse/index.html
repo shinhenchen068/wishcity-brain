@@ -22,6 +22,10 @@
   #hud-stamps { color: var(--gold); }
   #btn-stations { pointer-events: auto; flex: none; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(8px); font-size: 14px; font-weight: 600; }
   #btn-stations:hover { border-color: var(--accent); }
+  #hud-btns { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #btn-glow { pointer-events: auto; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(8px); font-size: 12.5px; color: var(--muted); }
+  #btn-glow[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+  #btn-glow:hover { border-color: var(--accent); }
 
   #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 88vw); padding: 16px; background: var(--panel); backdrop-filter: blur(12px); border-left: 1px solid var(--line); transform: translateX(102%); transition: transform 0.28s ease; display: flex; flex-direction: column; z-index: 5; }
   #panel.open { transform: none; }
@@ -85,7 +89,10 @@
     <p id="hud-sub">願城環線</p>
     <p id="hud-stamps"></p>
   </div>
-  <button id="btn-stations" type="button">站單</button>
+  <div id="hud-btns">
+    <button id="btn-stations" type="button">站單</button>
+    <button id="btn-glow" type="button" aria-pressed="false" hidden>光暈 關</button>
+  </div>
 </div>
 
 <aside id="panel" aria-label="站單">

@@ -24,6 +24,22 @@ export class UI {
     if (IS_TOUCH) document.body.classList.add('touch');
   }
 
+  // 光暈開關：裝置畫不了 HDR 緩衝就不出這顆鈕
+  bindGlow(glow) {
+    const b = $('btn-glow');
+    if (!glow.supported) return;
+    const show = () => { b.textContent = glow.on ? '光暈 開' : '光暈 關'; b.setAttribute('aria-pressed', String(glow.on)); };
+    b.hidden = false;
+    glow.onChange = show;
+    if (glow.saved) glow.set(true, { save: false });
+    show();
+    b.addEventListener('click', () => {
+      const want = !glow.on;
+      const got = glow.set(want);
+      this.toast(got ? '光暈開了：會多畫一層，卡的話再按一次關掉' : (want ? '這台裝置開不了光暈' : '光暈關了'), 3200);
+    });
+  }
+
   setWorld(meta, stations) {
     this.total = stations.length;
     $('hud-sub').textContent = `願城環線 · ${stations.length} 站 · 第 ${meta.class} 班（${meta.updated}）`;

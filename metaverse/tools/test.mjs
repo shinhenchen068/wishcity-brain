@@ -3,6 +3,7 @@
 //   --station  只細看這一站（預設：最新的一站）
 //   --all      每一站都走一遍
 //   --shots    截圖放哪（預設：班檔/圖）
+//   --glow     一開門就把光暈打開再拍（看開著光暈的樣子用；不加的話會檢查「預設是關的、按鈕按得動」）
 import http from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join, resolve, dirname } from 'node:path';
@@ -15,6 +16,7 @@ const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const SHOTS = resolve(ROOT, opt('--shots') || '班檔/圖');
 const ALL = args.includes('--all');
+const GLOW = args.includes('--glow');
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.css': 'text/css' };
 const server = http.createServer(async (req, res) => {
@@ -46,6 +48,7 @@ async function open(viewport, tag, isMobile = false) {
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`[${tag}] ${r.status()}: ${r.url().replace(base, '')}`); });
   await page.goto(base, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__world?.ready, null, { timeout: 30000 });
+  if (GLOW) await page.evaluate(() => window.__world.glow.set(true, { save: false }));
   return { ctx, page };
 }
 
@@ -153,6 +156,22 @@ await page.evaluate((id) => {
 }, target);
 await page.waitForTimeout(1200);
 await page.screenshot({ path: join(SHOTS, `全景_第${info.cls}班.jpg`), type: 'jpeg', quality: 78 });
+
+// 光暈開關：預設要是關的；按一下開（同一個全景再拍一張）、再按一下關
+report.光暈 = await page.evaluate(() => { const g = window.__world.glow; return { supported: g.supported, on: g.on, 有按鈕: !document.getElementById('btn-glow').hidden }; });
+if (!GLOW) {
+  if (report.光暈.on) problems.push('[桌機] 光暈預設應該是關的');
+  if (report.光暈.supported) {
+    await page.click('#btn-glow');
+    await page.waitForTimeout(1500);
+    if (!(await page.evaluate(() => window.__world.glow.on))) problems.push('[桌機] 按了光暈鈕沒有開');
+    await page.screenshot({ path: join(SHOTS, `全景_第${info.cls}班_光暈開.jpg`), type: 'jpeg', quality: 78 });
+    await page.click('#btn-glow');
+    await page.waitForTimeout(500);
+    if (await page.evaluate(() => window.__world.glow.on)) problems.push('[桌機] 再按一次光暈鈕沒有關');
+    else report.光暈.按鈕 = '按一下開、再按一下關';
+  }
+} else if (!report.光暈.on) problems.push('[桌機] --glow 但光暈沒有開');
 await dctx.close();
 
 // ── 手機大小 ──

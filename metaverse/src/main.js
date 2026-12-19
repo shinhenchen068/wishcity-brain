@@ -6,6 +6,7 @@ import { Player } from './player.js';
 import { Stations } from './stations.js';
 import { Train } from './train.js';
 import { UI } from './ui.js';
+import { makeGlow } from './glow.js';
 
 async function start(saved = {}) {
   const canvas = document.getElementById('scene');
@@ -28,6 +29,10 @@ async function start(saved = {}) {
   const ui = new UI({ onRide: (st) => rideTo(st), onInteract: () => interact() });
   ui.setWorld(data.world, stations.list);
   ui.bindStick(player.stick);
+
+  // 光暈：預設關，按右上角的鈕才開（上次開過會記得）。開了每一格多畫半解析度的一層。
+  const glow = makeGlow({ renderer, scene, camera, skip: [player.orb, player.halo] });
+  ui.bindGlow(glow);
 
   const ctx = { scene, world, ui, player, camera };
 
@@ -106,6 +111,7 @@ async function start(saved = {}) {
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
+    glow.resize();
     camera.aspect = w / h;
     camera.fov = w < h ? 72 : 58;
     camera.updateProjectionMatrix();
@@ -164,12 +170,13 @@ async function start(saved = {}) {
       ui.hint(player.moved < 12 ? (IS_TOUCH ? '左下搖桿走路 · 拖曳畫面看四周 · 走到金色光圈' : 'WASD 走路 · 拖曳看四周 · 滾輪拉遠 · 走到金色光圈') : '');
     }
     renderer.render(scene, camera);
+    glow.render();
     if (frames === 2) ui.loaded();
   });
 
   // 給自動測試和除錯用
   window.__world = {
-    ready: true, data, stations, player, train, ui, renderer, scene, camera,
+    ready: true, data, stations, player, train, ui, renderer, scene, camera, glow,
     goto: (id, instant = true) => rideTo(stations.byId.get(id), { instant }),
     interact,
     get busy() { return busy; },

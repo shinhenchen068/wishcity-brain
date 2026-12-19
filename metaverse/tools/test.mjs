@@ -151,6 +151,17 @@ if (target) {
   await page.waitForTimeout(1200);
   const inShot = await page.evaluate(() => !!window.__world.shot && document.body.classList.contains('cine'));
   if (!inShot) problems.push('[桌機] 按 E 之後鏡頭沒有開始');
+  // 上下黑邊和字幕有沒有真的進畫面。第 27 班發現：從第 1 班起黑邊就沒進來過（樣式被 id 規則蓋掉），
+  // 而這裡以前只看 body 上有沒有 cine 這個字，所以二十六班都沒抓到。
+  await page.waitForFunction(() => document.getElementById('bar-top').getBoundingClientRect().bottom > innerHeight * 0.105, null, { timeout: 4000 }).catch(() => {});
+  const bars = await page.evaluate(() => {
+    const r = (id) => document.getElementById(id).getBoundingClientRect();
+    const t = r('bar-top'), b = r('bar-bottom'), x = r('cine-text');
+    return { 上: Math.round(t.bottom), 下: Math.round(innerHeight - b.top), 字幕高: Math.round(x.height), 字在黑邊裡: x.height > 0 && x.top >= b.top - 1 && x.bottom <= innerHeight + 1 };
+  });
+  report.黑邊 = bars;
+  if (bars.上 < 10 || bars.下 < 10) problems.push(`[桌機] 鏡頭的上下黑邊沒有進畫面（上 ${bars.上}px、下 ${bars.下}px）`);
+  else if (!bars.字在黑邊裡) problems.push('[桌機] 鏡頭的字幕沒有完整落在下黑邊裡');
   for (const [i, wait] of [[1, 1800], [2, 3200]]) {
     await page.waitForTimeout(wait);
     await page.screenshot({ path: join(SHOTS, `${target}_鏡頭${i}.jpg`), type: 'jpeg', quality: 78 });

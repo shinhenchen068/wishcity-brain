@@ -51,7 +51,7 @@
 
   #hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: 92vw; padding: 8px 16px; border-radius: 999px; background: rgba(9, 9, 15, 0.62); border: 1px solid var(--line); font-size: 13px; color: var(--muted); text-align: center; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
   #hint.show { opacity: 1; }
-  #toast { position: fixed; left: 50%; top: 84px; transform: translate(-50%, -8px); padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--accent); font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; z-index: 6; white-space: nowrap; }
+  #toast { position: fixed; left: 50%; top: 84px; transform: translate(-50%, -8px); padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--accent); font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; z-index: 6; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; text-align: center; line-height: 1.5; }   /* 窄螢幕要折行：原本寫 nowrap，手機上長的提示兩頭會被切掉 */
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   #btn-act { position: fixed; right: 22px; bottom: 30px; padding: 16px 22px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--gold), #ffb86b); color: #2a1c05; font-size: 15px; font-weight: 700; box-shadow: 0 0 28px rgba(255, 217, 160, 0.55); z-index: 4; }
@@ -72,13 +72,15 @@
   body.touch #hint { bottom: 164px; }
   body.touch #toast { top: 140px; }   /* 手機左上角的字比較高（站名折行、多一行模型狀態），提示往下讓 */
 
-  .bar { position: fixed; left: 0; right: 0; height: 11vh; background: #000; z-index: 6; transition: transform 0.5s ease; display: flex; align-items: center; justify-content: center; padding: 0 5vw; }
+  /* 黑邊的底色不要寫成完全不透明：寫 #000 的話，無頭瀏覽器會在上黑邊下面多畫一條底色的帶子（從 11vh 到 17vh，3D 畫布那一段沒畫出來）；0.99 就不會。真的顯示卡上會不會有沒看過。 */
+  .bar { position: fixed; left: 0; right: 0; height: 11vh; background: rgba(0, 0, 0, 0.99); z-index: 6; transition: transform 0.5s ease; display: flex; align-items: center; justify-content: center; padding: 0 5vw; }
   #bar-top { top: 0; transform: translateY(-101%); }
-  #bar-bottom { bottom: 0; transform: translateY(101%); height: 17vh; }
-  body.cine .bar { transform: none; }
+  #bar-bottom { bottom: 0; transform: translateY(101%); height: auto; min-height: 17vh; padding-top: 10px; padding-bottom: 10px; }   /* 字多就長高，不要把字切掉 */
+  body.cine #bar-top, body.cine #bar-bottom { transform: none; }   /* 要寫 id：寫成 body.cine .bar 會輸給上面兩條 id 規則，黑邊永遠不進來（第 1 班到第 26 班都是這樣） */
   #cine-text { margin: 0; max-width: 900px; font-size: clamp(14px, 2.1vw, 19px); line-height: 1.7; text-align: center; color: #f3f0ff; letter-spacing: 0.04em; }
   #cine-skip { position: fixed; right: 16px; top: calc(11vh + 12px); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(9, 9, 15, 0.6); font-size: 13px; color: var(--muted); z-index: 7; display: none; }
   body.cine #cine-skip { display: block; }
+  body.cine #toast { top: calc(11vh + 56px); }   /* 鏡頭裡的提示（按 E 跳出來的玩法說明）排在上黑邊和「跳過鏡頭」鈕的下面；不挪的話螢幕高過 760px 就被上黑邊蓋住 */
   body.cine #hud, body.cine #btn-act, body.cine #stick, body.cine #hint { opacity: 0; pointer-events: none; }
   #hud, #btn-act, #stick { transition: opacity 0.4s; }
 

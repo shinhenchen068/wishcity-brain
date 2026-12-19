@@ -3,6 +3,8 @@
 //   進度是 0–1（0 是運鏡的第一格，1 是最後一格）。運鏡開頭和結尾走得慢，所以 0 和 1 那兩格在畫面上停得最久。
 //   工作單可以試還沒寫進 stations.json 的鏡頭設定（只在這一次的頁面裡蓋掉，不會改檔案）：
 //     [{ "id": "15-orbital-greenhouse-ring", "name": "A", "shot": { "fromDeg": -3 }, "at": [0, 0.15, 0.3] }, …]
+//   畫面預設 960×540（桌機的橫畫面）。要看直的畫面：SHOT_VIEW=390x844 node tools/shot-frames.mjs …
+//   （只是把畫面改成直的，不是模擬手機：手機一次只載 7 站，這裡照樣等二十一站都到齊，鄰站才都在。）
 //   檔名：<站 id>[_<name>]_<進度×100，三位數>.jpg；最後印一行 JSON（每站模型的長寬高、每一格鏡頭在哪、頁面有沒有報錯）。
 import http from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -15,6 +17,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [OUT_ARG, IDS = 'all', FR = '0,0.5,1', JOBS = ''] = process.argv.slice(2);
 if (!OUT_ARG) { console.error('用法：node tools/shot-frames.mjs <輸出資料夾> [all 或 站id,站id…] [0,0.5,1] [工作單.json]'); process.exit(2); }
 const OUT = resolve(OUT_ARG);
+const [VW, VH] = (process.env.SHOT_VIEW || '960x540').split('x').map(Number);
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const server = http.createServer(async (req, res) => {
@@ -31,7 +34,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 await mkdir(OUT, { recursive: true });
-const page = await (await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 })).newPage();
+const page = await (await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 })).newPage();
 const problems = [];
 page.on('console', (m) => { if (m.type() === 'error') problems.push('error: ' + m.text()); });
 page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
@@ -66,7 +69,8 @@ for (const job of jobs) {
     return true;
   }, [id, job.shot]);
   if (!ok) { out.push({ id: tag, error: '鏡頭沒有開始（站不存在、模型沒到，或光圈沒踩到）' }); problems.push(`${tag}: 鏡頭沒有開始`); continue; }
-  await page.setViewportSize({ width: 960, height: 540 });
+  await page.setViewportSize({ width: VW, height: VH });
+  await page.waitForTimeout(700);   // 等上下黑邊滑進來（0.5 秒）再拍第一格
   const rec = { id: tag, cams: [] };
   for (const u of fr) {
     const cam = await page.evaluate(async (u) => {

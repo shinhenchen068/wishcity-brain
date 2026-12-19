@@ -91,7 +91,18 @@ async function start(saved = {}) {
       look: d.lookHeight ?? size.y * 0.45,
       extra: st.module?.onInteract?.(),
     };
-    ui.cine(true, st.data.blurb || st.data.name);
+    ui.cine(true, subtitle(st.data));
+  }
+
+  // 字幕只放說明開頭的整句（加起來不超過 48 個字；第一句再長也放）。全文在鏡頭播完的站卡上。
+  // 整段都放的話，最長的一站 217 個字，小螢幕上下黑邊會吃掉半個畫面，十秒也讀不完。
+  function subtitle(d) {
+    let s = '';
+    for (const p of (d.blurb || '').match(/[^。！？]+[。！？]?/g) || []) {
+      if (s && (s + p).length > 48) break;
+      s += p;
+    }
+    return s || d.name;
   }
 
   function endShot() {

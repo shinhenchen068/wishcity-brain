@@ -3,6 +3,7 @@
 //   --station  只細看這一站（預設：最新的一站）
 //   --all      每一站都走一遍
 //   --shots    截圖放哪（預設：班檔/圖）
+//   --fail <id> 只做一件事：假裝這一站的模型載不到（回 404），看左上角和站單有沒有寫出來、「再載一次」按了有沒有用
 //   --glow     一開門就把光暈打開再拍（看開著光暈的樣子用；不加的話會檢查「預設是關的、按鈕按得動」）
 import http from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -50,6 +51,60 @@ async function open(viewport, tag, isMobile = false) {
   await page.waitForFunction(() => window.__world?.ready, null, { timeout: 30000 });
   if (GLOW) await page.evaluate(() => window.__world.glow.set(true, { save: false }));
   return { ctx, page };
+}
+
+// ── --fail：一站的模型載不到的時候，頁面自己要說得出來 ──
+const FAIL = opt('--fail');
+if (FAIL) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => problems.push(`[載不到] pageerror: ${e.message}`));
+  const blocked = (url) => url.pathname.includes(`/stations/${FAIL}/model.glb`);
+  await page.route(blocked, (route) => route.fulfill({ status: 404, body: 'not found' }));
+  await page.goto(base, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.__world?.ready, null, { timeout: 30000 });
+  const read = () => page.evaluate((id) => {
+    const w = window.__world, row = document.querySelector(`#station-list li[data-id="${id}"] em`);
+    return { ...w.stations.counts, 這一站: w.stations.byId.get(id)?.state, 左上角: document.getElementById('hud-load').textContent, 左上角是警示色: document.getElementById('hud-load').classList.contains('warn'), 站單標記: row?.textContent ?? null, 有再載一次鈕: !document.getElementById('btn-retry').hidden };
+  }, FAIL);
+  const early = await read();
+  await page.screenshot({ path: join(SHOTS, '載入狀態_剛開門.jpg'), type: 'jpeg', quality: 78 });
+  await page.waitForFunction(() => window.__world.stations.counts.waiting === 0, null, { timeout: 300000 });
+  await page.waitForTimeout(1500);
+  const broken = await read();
+  if (broken.missing !== 1 || broken.這一站 !== 'missing') problems.push(`[載不到] 應該剛好一站沒載到，實際 ${broken.missing} 站（${FAIL}：${broken.這一站}）`);
+  if (!/1 站/.test(broken.左上角) || !broken.左上角是警示色) problems.push(`[載不到] 左上角沒有寫出一站沒載到：「${broken.左上角}」`);
+  if (!/沒載到/.test(broken.站單標記 || '')) problems.push(`[載不到] 站單上那一站沒有標記：「${broken.站單標記}」`);
+  if (!broken.有再載一次鈕) problems.push('[載不到] 沒有出「再載一次」的鈕');
+  await page.screenshot({ path: join(SHOTS, '載入狀態_一站沒載到.jpg'), type: 'jpeg', quality: 78 });
+  await page.click('#btn-stations');
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: join(SHOTS, '載入狀態_站單上的標記.jpg'), type: 'jpeg', quality: 78 });
+  await page.click('#panel-close');
+  // 還是載不到的時候按「再載一次」：要再試、再失敗、標記還在
+  await page.click('#btn-retry');
+  await page.waitForFunction(() => window.__world.stations.counts.waiting === 0, null, { timeout: 120000 });
+  const again = await read();
+  if (again.missing !== 1) problems.push(`[載不到] 還是載不到的時候再載一次，應該還是一站沒載到，實際 ${again.missing}`);
+  // 網路好了以後按「再載一次」：要載得回來
+  await page.unroute(blocked);
+  await page.click('#btn-retry');
+  await page.waitForFunction(() => { const c = window.__world.stations.counts; return c.waiting === 0; }, null, { timeout: 120000 });
+  await page.waitForTimeout(1500);
+  const fixed = await read();
+  if (fixed.ready !== fixed.total || fixed.missing) problems.push(`[載不到] 再載一次之後應該全部到齊，實際 ${fixed.ready}／${fixed.total}、沒載到 ${fixed.missing}`);
+  if (fixed.有再載一次鈕 || fixed.左上角是警示色 || fixed.站單標記) problems.push(`[載不到] 到齊以後警示沒有收掉：${JSON.stringify(fixed)}`);
+  await page.evaluate((id) => window.__world.goto(id, true), FAIL);
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: join(SHOTS, '載入狀態_再載一次之後.jpg'), type: 'jpeg', quality: 78 });
+  await page.waitForTimeout(5500);
+  const later = await read();
+  const hidden = await page.evaluate(() => document.getElementById('hud-load').classList.contains('gone'));
+  if (!hidden) problems.push('[載不到] 全部到齊過了幾秒，左上角那一行沒有收起來');
+  await browser.close();
+  server.close();
+  console.log(JSON.stringify({ 假裝載不到的站: FAIL, 剛開門: early, 載不到的時候: broken, 還是載不到又按一次: again, 網路好了再按一次: fixed, 幾秒後: { ...later, 那一行收起來了: hidden }, 問題: problems }, null, 2));
+  process.exit(problems.length ? 1 : 0);
 }
 
 const waitModel = (page, id) => page.waitForFunction((id) => {
@@ -157,6 +212,12 @@ await page.evaluate((id) => {
 await page.waitForTimeout(1200);
 await page.screenshot({ path: join(SHOTS, `全景_第${info.cls}班.jpg`), type: 'jpeg', quality: 78 });
 
+// 模型到了幾站：桌機全部都要到；左上角那一行不能是警示
+await page.waitForFunction(() => window.__world.stations.counts.waiting === 0, null, { timeout: 180000 }).catch(() => {});
+report.載入 = await page.evaluate(() => ({ ...window.__world.stations.counts, 左上角: document.getElementById('hud-load').textContent, 有再載一次鈕: !document.getElementById('btn-retry').hidden }));
+if (report.載入.ready !== report.載入.total || report.載入.missing) problems.push(`[桌機] 模型沒有全部到：${report.載入.ready}／${report.載入.total}，沒載到 ${report.載入.missing}`);
+if (!/都到了/.test(report.載入.左上角) || report.載入.有再載一次鈕) problems.push(`[桌機] 模型都到了，左上角卻寫「${report.載入.左上角}」`);
+
 // 光暈開關：預設要是關的；按一下開（同一個全景再拍一張）、再按一下關
 report.光暈 = await page.evaluate(() => { const g = window.__world.glow; return { supported: g.supported, on: g.on, 有按鈕: !document.getElementById('btn-glow').hidden }; });
 if (!GLOW) {
@@ -186,6 +247,10 @@ if (target) {
   const rows = await mp.locator('#station-list li').count();
   if (rows !== info.stations.length) problems.push(`[手機] 站單列數 ${rows} ≠ 站數 ${info.stations.length}`);
   await mp.screenshot({ path: join(SHOTS, `站單_手機.jpg`), type: 'jpeg', quality: 78 });
+  // 手機一次只載 7 棟：左上角要說清楚，不能讓人以為其他站壞了
+  report.載入_手機 = await mp.evaluate(() => ({ ...window.__world.stations.counts, 左上角: document.getElementById('hud-load').textContent }));
+  if (report.載入_手機.missing) problems.push(`[手機] 有 ${report.載入_手機.missing} 站沒載到`);
+  if (report.載入_手機.ready > report.載入_手機.cap) problems.push(`[手機] 載了 ${report.載入_手機.ready} 棟，超過上限 ${report.載入_手機.cap}`);
 }
 await mctx.close();
 

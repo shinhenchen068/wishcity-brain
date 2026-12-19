@@ -21,6 +21,7 @@ export class UI {
       if (e.key === 'Escape') { this.togglePanel(false); this.closeCard(); this.onSkip?.(); }
     });
     $('cine-skip').addEventListener('click', () => this.onSkip?.());
+    $('btn-retry').addEventListener('click', () => this.onRetry?.());
     if (IS_TOUCH) document.body.classList.add('touch');
   }
 
@@ -40,6 +41,37 @@ export class UI {
     });
   }
 
+  // 模型到了幾站。全部到了，過幾秒就收起來；有沒載到的就一直留著，旁邊出「再試一次」。
+  loadStatus(stations) {
+    const c = stations.counts;
+    const capped = c.cap < c.total && c.ready >= c.cap;   // 手機一次只載幾棟，其他的走近才換進來
+    const key = `${c.ready}/${c.missing}/${c.waiting}`;
+    if (key !== this._loadKey) {
+      this._loadKey = key;
+      const el = $('hud-load');
+      let text;
+      if (c.missing) text = c.waiting && !capped ? `模型 ${c.ready}／${c.total} 載入中… · ${c.missing} 站沒載到` : `有 ${c.missing} 站的模型沒載到（看站單）`;
+      else if (c.ready === c.total) text = `模型 ${c.total}／${c.total} 都到了`;
+      else if (capped) text = `模型 ${c.ready}／${c.total} · 走近的站才載`;
+      else text = `模型 ${c.ready}／${c.total} 載入中…`;
+      el.textContent = text;
+      el.classList.toggle('warn', c.missing > 0);
+      el.classList.remove('gone');
+      clearTimeout(this._loadTimer);
+      if (!c.missing && c.ready === c.total) this._loadTimer = setTimeout(() => el.classList.add('gone'), 5000);
+      $('btn-retry').hidden = !c.missing;
+    }
+    for (const st of stations.list) {
+      const row = this._rows?.get(st.id);
+      if (!row) continue;
+      const text = st.state === 'ready' ? '' : st.state === 'missing' ? `模型沒載到${st.loadError ? `（伺服器回 ${st.loadError}）` : ''}` : st.state === 'loading' ? '載入中…' : capped ? '走近才載' : '排隊中';
+      if (text === row.text) continue;
+      row.text = text;
+      row.state.textContent = text;
+      row.state.classList.toggle('warn', st.state === 'missing');
+    }
+  }
+
   setWorld(meta, stations) {
     this.total = stations.length;
     $('hud-sub').textContent = `願城環線 · ${stations.length} 站 · 第 ${meta.class} 班（${meta.updated}）`;
@@ -57,7 +89,9 @@ export class UI {
       name.textContent = st.data.name;
       const blurb = document.createElement('small');
       blurb.textContent = st.data.blurb || '';
-      body.append(name, blurb);
+      const state = document.createElement('em');   // 這一站的模型到了沒（到了就空著）
+      body.append(name, state, blurb);
+      (this._rows ||= new Map()).set(st.id, { li, state, text: '' });
       const go = document.createElement('button');
       go.type = 'button';
       go.textContent = '搭車去';

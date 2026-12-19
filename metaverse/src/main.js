@@ -107,6 +107,7 @@ async function start(saved = {}) {
     if (fresh) ui.toast(`蓋到「${st.data.name}」的章了`);
   }
   ui.onSkip = endShot;
+  ui.onRetry = () => { const n = stations.retryMissing(); if (n) ui.toast(`再載一次：${n} 站`); };
 
   function resize() {
     const w = innerWidth, h = innerHeight;
@@ -135,7 +136,7 @@ async function start(saved = {}) {
 
   const clock = new THREE.Clock();
   const rideCam = new THREE.Vector3(), rideLook = new THREE.Vector3();
-  let t = 0, frames = 0;
+  let t = 0, frames = 0, statusAt = 0;
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.25);   // 慢機器也照真實時間走，鏡頭和列車才不會拖長
     t += dt;
@@ -171,6 +172,9 @@ async function start(saved = {}) {
     }
     renderer.render(scene, camera);
     glow.render();
+    // 模型到了幾站：照真的時間半秒看一次（照格數算的話，慢的機器要等很久才更新）
+    const now = performance.now();
+    if (now - statusAt > 500) { statusAt = now; ui.loadStatus(stations); }
     if (frames === 2) ui.loaded();
   });
 

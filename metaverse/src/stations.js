@@ -187,11 +187,12 @@ class Station {
       const rel = new URL('../' + this.data.glb, import.meta.url).href;
       const hosted = this.data.asset;
       const urls = (LOCAL || !hosted ? [rel, hosted] : [hosted, rel]).filter(Boolean);
-      let gltf = null, lastErr = null;
+      // 兩個網址都載不到的時候，回報第一個（真正該用的那一個）的錯誤：頁面上是 asset、本機是資料夾裡的檔
+      let gltf = null, firstErr = null;
       for (const url of urls) {
-        try { gltf = await loader.loadAsync(url); break; } catch (err) { lastErr = err; }
+        try { gltf = await loader.loadAsync(url); break; } catch (err) { firstErr ||= err; }
       }
-      if (!gltf) throw lastErr || new Error('沒有模型網址');
+      if (!gltf) throw firstErr || new Error('沒有模型網址');
       const root = gltf.scene;
       const box = new THREE.Box3().setFromObject(root);
       const size = box.getSize(new THREE.Vector3());
@@ -221,6 +222,8 @@ class Station {
     } catch (err) {
       console.warn(`[${this.id}] 模型載入失敗：`, err.message || err);
       this.state = 'missing';
+      // 伺服器回了什麼（站單上會寫出來，願主回報的時候看得到）
+      this.loadError = (/responded with (\d+)/.exec(String(err.message || err)) || [])[1] || '';
       ctx?.ui?.toast?.(`〈${this.data.name}〉的模型沒有載到，現在看到的是空的建地`);
     }
   }
@@ -291,6 +294,18 @@ export class Stations {
   }
   get newest() { return this.list.reduce((a, b) => (b.data.no > a.data.no ? b : a), this.list[0]); }
   get loadedCount() { return this.list.filter((s) => s.state === 'ready').length; }
+  // 模型到了幾站、幾站沒載到、幾站還沒輪到（畫面左上角那一行在看這個）
+  get counts() {
+    let ready = 0, missing = 0;
+    for (const s of this.list) { if (s.state === 'ready') ready++; else if (s.state === 'missing') missing++; }
+    return { total: this.list.length, ready, missing, waiting: this.list.length - ready - missing, cap: this.maxLoaded };
+  }
+  // 沒載到的站放回去排隊，再載一次
+  retryMissing() {
+    let n = 0;
+    for (const s of this.list) if (s.state === 'missing') { s.state = 'idle'; s.loadError = ''; n++; }
+    return n;
+  }
 
   nearestTo(pos) {
     let best = null, bd = Infinity;

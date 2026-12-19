@@ -112,7 +112,8 @@ class Station {
     this.ring.position.copy(this.hotspot).setY(0.2);
     scene.add(this.ring);
 
-    this._buildPlatform(scene);
+    // platform:false＝插在兩格中間的小站（slot 寫 x.5、兩邊都有站）：月台跟兩邊鄰站共用，不另外蓋一座（不然三座月台會疊在一起）。地燈照樣從月台那一圈鋪到站前。
+    if (data.platform !== false) this._buildPlatform(scene);
     this._buildPath(scene);
   }
 

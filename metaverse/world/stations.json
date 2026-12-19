@@ -1,8 +1,8 @@
 {
   "world": {
     "name": "願城元宇宙",
-    "class": 13,
-    "updated": "2026-12-19 09:20",
+    "class": 14,
+    "updated": "2026-12-19 10:20",
     "artifact": "a7905d45-89db-4027-91b2-671fa11d1e6f"
   },
   "stations": [
@@ -586,6 +586,52 @@
       },
       "built": "2026-12-19",
       "class": 13
+    },
+    {
+      "id": "14-cloud-observatory",
+      "no": 14,
+      "slot": 17,
+      "name": "雲上觀測平台",
+      "glb": "stations/14-cloud-observatory/model.glb",
+      "asset": "/_blob/1aee19323d87b2c5fbde6221218c930f",
+      "module": "stations/14-cloud-observatory/station.js",
+      "scale": 1,
+      "origin": [
+        0,
+        -17.75,
+        0
+      ],
+      "pad": false,
+      "plotRadius": 30,
+      "labelY": 43,
+      "blurb": "用五條纜繩繫著、浮在半空的一座觀測平台：長圓形的大甲板，中間三層（拱窗大廳、拱廊、圓頂露台），最頂上是玻璃觀測圓頂，裡面一支望遠鏡。左邊有小圓亭、葉形玻璃棚和藍色大太陽帆，右邊高桅杆掛著菱形太陽帆和金色大風鈴。",
+      "play": "走進平台前面地上那一圈琥珀色的光，光把你托上甲板（離地 17.8 m）；甲板上、拱窗大廳正前方還有一圈光，再把你托上觀測圓頂。圓頂裡望遠鏡四邊各有一圈光：站進去，望遠鏡會轉過來把目鏡對著你，鏡頭換成從鏡筒看出去，平台的燈會暗下來；走出光圈就回來。四個方向都看過算看完。",
+      "rough": "原檔沒有雲海，平台是直接浮在平地上方；五個錨座高低不一，四個底下墊了墩子（元宇宙班補的）。望遠鏡只會水平轉，仰角固定；從鏡筒看出去只有夜空。船體像積木、甲板是平的、大廳裡幾乎是空的、人是方塊木偶（原檔就這樣）。大廳、露台、溫室的牆可以直接穿過去；拱廊那一層和圓頂外的露台上不去。",
+      "source": {
+        "label": "3D 建築班〈15_星艦工坊_雲上觀測平台〉",
+        "url": "https://drive.google.com/drive/folders/1lkSup5wYYn9e7sy7fJ1Q6EFyQh2Xo0sE"
+      },
+      "shot": {
+        "center": [
+          0,
+          0
+        ],
+        "fromDeg": 30,
+        "toDeg": -6,
+        "fromDist": 86,
+        "toDist": 56,
+        "fromHeight": 30,
+        "toHeight": 10,
+        "lookHeight": 20,
+        "dur": 11
+      },
+      "arrive": {
+        "pitch": -0.1,
+        "dist": 18
+      },
+      "built": "2026-12-19",
+      "class": 14,
+      "ringRadius": 190
     }
   ]
 }

@@ -143,7 +143,8 @@ export class Player {
       this.pos.x += dx; this.pos.z += dz;
       this.moved += Math.hypot(dx, dz);
       const r = Math.hypot(this.pos.x, this.pos.z);
-      if (r > RING.edge) { this.pos.x *= RING.edge / r; this.pos.z *= RING.edge / r; }
+      // 世界邊界。被某一站帶到邊界外面的時候（軌道溫室環的管子在半徑 250–297 m），那一站把 unbound 設成 true，自己管人能走到哪
+      if (r > RING.edge && !this.unbound) { this.pos.x *= RING.edge / r; this.pos.z *= RING.edge / r; }
     }
     this._computeCamera();
     const k = 1 - Math.exp(-dt * 12);

@@ -61,6 +61,9 @@ class Station {
     this.hotspot = polar(this.ringRadius - this.radius - 1.5, this.angle);
     this.arrivePos = polar(Math.max(RING.platform + 4.5, this.ringRadius - this.radius - 9), this.angle);
     this._local = new THREE.Vector3();
+    // 這一站把人帶到建地外面的時候（軌道溫室環：人在天上的環裡走），互動模組把它設成 true，
+    // 人不管走到哪裡，腳下的高度都交給這一站的 heightAt 算；放人回地面的時候要設回 false。
+    this.carry = false;
 
     // 建地：local +Z 朝起點廣場，模型正面預設也朝這邊
     this.plot = new THREE.Group();
@@ -298,22 +301,24 @@ export class Stations {
   }
 
   update(dt, t, playerPos, ctx) {
-    let near = null, nd = 4.2, here = null, hd = Infinity;
+    let near = null, nd = 4.2, here = null, hd = Infinity, carrier = null;
     for (const s of this.list) {
       s.update(dt, t, playerPos);
+      if (s.carry && s.state === 'ready') carrier = s;
       const d = Math.hypot(s.hotspot.x - playerPos.x, s.hotspot.z - playerPos.z);
       if (d < nd) { nd = d; near = s; }
       const c = Math.hypot(s.center.x - playerPos.x, s.center.z - playerPos.z);
       if (c < s.radius + 8 && c < hd) { hd = c; here = s; }
     }
     this.near = near;
-    this.here = here;   // 玩家現在站在哪一站的建地上
+    this.here = carrier || here;   // 玩家現在站在哪一站的建地上（被某一站帶著走的時候，就是那一站）
 
     // 一次載一棟，離玩家最近的先載
     if (!this._busy) {
       const idle = this.list.filter((s) => s.state === 'idle').sort((a, b) => a.center.distanceToSquared(playerPos) - b.center.distanceToSquared(playerPos));
-      const ready = this.list.filter((s) => s.state === 'ready');
-      if (idle.length && ready.length >= this.maxLoaded) {
+      // 模組標了 keep 的站（掛在天上、整個世界都看得到的軌道溫室環）不收；要收的時候從其他站裡挑最遠的
+      const ready = this.list.filter((s) => s.state === 'ready' && !s.module?.keep);
+      if (idle.length && this.loadedCount >= this.maxLoaded && ready.length) {
         const far = ready.sort((a, b) => b.center.distanceToSquared(playerPos) - a.center.distanceToSquared(playerPos))[0];
         if (far.center.distanceToSquared(playerPos) > idle[0].center.distanceToSquared(playerPos)) far.unload();
       }

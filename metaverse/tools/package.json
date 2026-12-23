@@ -1,0 +1,13 @@
+{
+  "name": "wishcity-metaverse-tools",
+  "private": true,
+  "type": "module",
+  "description": "願城元宇宙：模型進站前的瘦身與檢查工具（只在開發時用，不進網頁）",
+  "dependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "meshoptimizer": "^0.22.0",
+    "sharp": "^0.33.5"
+  }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>願城元宇宙網路資源調查</title>
+<meta name="claude:search" content="願城元宇宙的網路資源調查報告，2026-12-18 整理。列出今天就能用的免費 3D 素材、聲音和 three.js 工具，哪些要願主幫忙才拿得到，哪些不要用，以及讓世界像走進電影的三條路。文字加表格的報告頁，每一項標明是親自看過還是只從搜尋確認。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 版面想法：一欄報告，冷色紙面配願城的紫；綠／琥珀／紅只用來標「拿得到／被擋／不要用」。 */
+:root {
+  --bg: #f2f3f8;
+  --surface: #ffffff;
+  --ink: #1b1c2d;
+  --muted: #5a5d78;
+  --line: #d8dae8;
+  --accent: #5f43cf;
+  --ok: #17694d;      --ok-bg: #e2f3ec;
+  --warn: #8a5200;    --warn-bg: #fbeed6;
+  --bad: #a02c3c;     --bad-bg: #fbe4e7;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f101b; --surface: #181a2a; --ink: #eceaf6; --muted: #a2a5c1; --line: #2b2e47; --accent: #ab98ff;
+    --ok: #6ad6ac; --ok-bg: #12342a; --warn: #f1b866; --warn-bg: #3a2a0d; --bad: #ff9aa6; --bad-bg: #3d1820;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f101b; --surface: #181a2a; --ink: #eceaf6; --muted: #a2a5c1; --line: #2b2e47; --accent: #ab98ff;
+  --ok: #6ad6ac; --ok-bg: #12342a; --warn: #f1b866; --warn-bg: #3a2a0d; --bad: #ff9aa6; --bad-bg: #3d1820;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+}
+main { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; display: flex; flex-direction: column; gap: 2.5rem; }
+header { display: flex; flex-direction: column; gap: 0.75rem; }
+h1 { font-family: var(--font-display); font-size: 2rem; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.4; margin: 0; text-wrap: balance; }
+h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+p { margin: 0; }
+.dateline { color: var(--muted); font-size: 0.9rem; }
+.lead { font-size: 1.05rem; max-width: 40rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > p, section > ul, section > ol { max-width: 40rem; }
+ul, ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--line); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+figure img { max-width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+figcaption { color: var(--muted); font-size: 0.88rem; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.93rem; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; font-size: 0.82rem; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; min-width: 9rem; }
+td small, li small { color: var(--muted); font-weight: 400; display: block; font-size: 0.85rem; }
+.chip { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.05rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.chip.bad { color: var(--bad); background: var(--bad-bg); }
+.ev { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.path { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.path .cost { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.note { border-left: 3px solid var(--accent); padding: 0.1rem 0 0.1rem 1rem; max-width: 40rem; }
+.steps li { padding-left: 0.2rem; }
+.steps b { font-weight: 700; }
+.hours { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 1.25rem; max-width: 40rem; }
+@media (max-width: 420px) { h1 { font-size: 1.6rem; } main { padding-top: 1.75rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>願城元宇宙網路資源調查</h1>
+  <p class="dateline">2026-12-18 · FABLE 妹妹整理 · 分三路查：素材、three.js 工具、AI 生成和平台</p>
+  <p class="lead">願主問「要不要先看看網路上有什麼資源」。查完的答案：免費又能直接用的東西不少，今天就拿得到的夠每小時那一班用很久；最合用的幾包卡在網路被擋，要你幫一個小忙。</p>
+</header>
+
+<figure>
+  <img src="lantern-bridge.jpg" alt="願城元宇宙第一站燈橋的實際畫面：夜裡一座木造拱橋，兩排紙燈籠全部點亮，倒影落在紫色的水面上" width="1440" height="810">
+  <figcaption>現在的樣子：第 1 站燈橋，22 盞燈籠全亮（自動測試的實際截圖）。下面查的資源都是為了讓這個畫面更好。</figcaption>
+</figure>
+
+<section>
+  <h2>今天不用你做任何事就能用的</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>來源</th><th>拿來做什麼</th><th>授權</th><th>查證</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/KayKit-Game-Assets">KayKit 素材包</a></td>
+          <td>樹、石頭、柵欄、長椅、掛燈和立燈、路燈、市集、風車、水車、太陽能板。每個小道具 1–60 KB<small>配色偏白天，放進夜景要重新上色。沒有船和火車</small></td>
+          <td><span class="chip ok">CC0</span></td>
+          <td><span class="ev">看過 2/10 個庫的授權檔</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/pmndrs/assets">@pmndrs/assets</a></td>
+          <td>夜晚、黎明、黃昏的環境光，讓建築的反光有夜色<small>只夠打光，不能當看得見的星空</small></td>
+          <td><span class="chip ok">CC0</span></td>
+          <td><span class="ev">看過</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/rafaelmardojai/blanket">Blanket 環境聲</a></td>
+          <td>夏夜蟲鳴、溪流、風、鳥、船、爐火<small>雨聲、海浪、火車聲要標作者；白噪音那兩個不能用</small></td>
+          <td><span class="chip ok">CC0／公有領域</span></td>
+          <td><span class="ev">看過逐檔授權表</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/wyzowl/sfx-kit">Wyzowl 音效包</a></td>
+          <td>鈴聲、閃光、水聲、介面提示音，共 320 個，挑十幾個用</td>
+          <td><span class="chip ok">CC0</span></td>
+          <td><span class="ev">看過</span></td>
+        </tr>
+        <tr>
+          <td>three.js 自己就有的</td>
+          <td>燈籠光暈、3D 定位聲音、簡易碰撞、水面、天空。不用加任何新套件</td>
+          <td><span class="chip ok">MIT</span></td>
+          <td><span class="ev">看過 r170 套件內容</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/gkjohnson/three-mesh-bvh">three-mesh-bvh</a></td>
+          <td>真正的碰撞：走上橋和樓梯、不穿牆。一個檔案就能加進來</td>
+          <td><span class="chip ok">MIT</span></td>
+          <td><span class="ev">看過</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>要你幫忙才拿得到的</h2>
+  <p>這台雲端機器的網路只放行 npm 這類套件庫和公開的 GitHub。素材網站、Hugging Face、各家 CDN 都被擋。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>來源</th><th>為什麼想要</th><th>需要你做什麼</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://kenney.nl/assets">Kenney</a> <span class="chip warn">被擋</span></td>
+          <td>最合用的一家：自然、火車和軌道、小鎮、船，全部 CC0<small>授權只從搜尋結果確認</small></td>
+          <td>把 <code>kenney.nl</code> 加進環境的允許清單，或你下載 zip 給我</td>
+        </tr>
+        <tr>
+          <td><a href="https://polyhaven.com">Poly Haven</a> <span class="chip warn">被擋</span></td>
+          <td>高解析度的夜空和黃昏全景、木頭石頭貼圖，CC0</td>
+          <td>允許 <code>api.polyhaven.com</code> 和 <code>dl.polyhaven.org</code></td>
+        </tr>
+        <tr>
+          <td><a href="https://ambientcg.com">ambientCG</a> <span class="chip warn">沒試，推定被擋</span></td>
+          <td>看得見星星的夜空全景，CC0</td>
+          <td>允許 <code>ambientcg.com</code></td>
+        </tr>
+        <tr>
+          <td>Hugging Face 生成的檔案 <span class="chip warn">被擋</span></td>
+          <td>你的帳號是 PRO，每天有 40 分鐘免費 GPU，可以把概念圖變成 3D 道具、360 全景、深度圖</td>
+          <td>允許 <code>huggingface.co</code> 和 <code>hf.space</code>，不然生出來的檔案抓不回來。另外有些工具要概念圖放在公開網址，圖能不能公開要你決定</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>不要用的</h2>
+  <ul>
+    <li><span class="chip bad">已停止服務</span> <b>Ready Player Me</b>：被 Netflix 收購，2026 年 1 月 31 日停止。</li>
+    <li><span class="chip bad">即將關閉</span> <b>World Labs Marble</b>：2027 年 1 月 8 日停止，新帳號已經不收，檔案 2 月底之後刪除。</li>
+    <li><span class="chip bad">不能放網頁</span> <b>Mixamo</b>：角色和動作檔不能散布，放在網頁上等於散布。</li>
+    <li><span class="chip bad">授權變了</span> <b>Quaternius</b>：今年起每一包授權不同，有的不能轉發，要逐包看。</li>
+    <li><span class="chip bad">不是 CC0</span> <b>Pixabay</b>：禁止把素材單獨轉發。</li>
+    <li><span class="chip bad">非商用</span> three.js 範例裡的鏡頭光斑貼圖和其中兩首音樂。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>每花一小時賺最多的五件事</h2>
+  <p>工具那一路排出來的順序。已經寫進班規，站單做完後的打磨班會照這個順序做。</p>
+  <ol class="steps">
+    <li><b>燈籠光暈。</b>只讓燈芯暈開，夜景會整個不一樣。用 three.js 自己的功能。<span class="hours">2–4 小時</span></li>
+    <li><b>鏡頭錄製工具。</b>飛到好位置按一下就記下鏡頭，之後二十幾站的鏡頭都好調，還能加緩動和切鏡。<span class="hours">3–5 小時</span></li>
+    <li><b>聲音。</b>每站一個環境聲、列車聲，走近才聽得到。<span class="hours">2–3 小時</span></li>
+    <li><b>碰撞。</b>走上橋和樓梯、不穿牆。每站要另外做一個簡化的碰撞模型。<span class="hours">1–2 天</span></li>
+    <li><b>貼圖壓縮。</b>手機要撐超過 7 站靠這個。但建置機器上還缺一支程式。<span class="hours">約 1 天</span></li>
+  </ol>
+  <p class="note">three.js 現在已經出到 0.187，我們用的 r170 是兩年前的。升級會改變整個世界的反光和環境光，所以先不升，以上五件事 r170 都做得到。</p>
+</section>
+
+<section>
+  <h2>像走進電影的三條路</h2>
+  <p>家裡四月的願景錨點寫「要像走進電影場景」。第三路的結論：最快的做法不是加面數，是調光、運鏡，再加上用概念圖做的「佈景」。</p>
+  <div class="paths">
+    <div class="path">
+      <h3>便宜</h3>
+      <p class="cost">0 元 · 現在的頁面就能做 · 約 3–6 班</p>
+      <p>現有的城加光暈、霧、天色、運鏡、聲音。每棟建築一個熱點：走進發光的門，鏡頭推進去，淡入一張用它的概念圖做的 360 全景，再切回來。</p>
+    </div>
+    <div class="path">
+      <h3>中等</h3>
+      <p class="cost">0–30 美元 · 約 5–10 班</p>
+      <p>升級 three.js，用「高斯潑濺」把概念圖變成可以走進去的立體佈景，用傳送門進出。最有代表性的兩到四個地方用付費的 Atlas 生成（約 5 美元一個）。AI 做幾個主角道具。</p>
+    </div>
+    <div class="path">
+      <h3>大的</h3>
+      <p class="cost">每月 0–20 美元加生成費 · 要搬家</p>
+      <p>把頁面搬到你自己的 Cloudflare。這樣才能看到別的訪客（一顆顆光子加表情）、做 VR、放整區的大佈景。現在的頁面不能對外連線，這三樣都做不到。</p>
+    </div>
+  </div>
+  <ul>
+    <li><b>不要換引擎。</b>Hyperfy、Mozilla Hubs、A-Frame、Babylon 都看過了，每一個都要伺服器或另一套流程，還會丟掉現在「Blender 模型 → 網頁」這條每小時一班已經會做的路。</li>
+    <li><b>AI 做的 3D 模型</b>是幾十萬面的一整塊。拿來做雕像、蓮花、樹、飛船這類主角道具可以；建築還是用 Blender 做，風格才一致。</li>
+    <li><b>付費生成要留意歸屬：</b>Atlas 的免費帳號產出歸它的公司而且不能商用，買了點數之後才歸自己<span class="ev">（只從二手文章確認，沒看官方條款）</span>。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>要你決定的事</h2>
+  <ol>
+    <li><b>要不要放行網域。</b>最值得的是 <code>kenney.nl</code>（船、火車軌道、小鎮）。在雲端環境的網路設定加，或跟我說，我提出修改讓你按核准。</li>
+    <li><b>先走哪條路。</b>我的建議是「便宜」那條：不花錢、現在的頁面就能做，而且最接近四月寫的願景。每小時的班會先把站單蓋完，再照上面五件事打磨。</li>
+    <li><b>概念圖能不能放在公開網址。</b>不行的話，Hugging Face 上「圖變 3D」那個工具就不用。</li>
+    <li><b>要不要搬到 Cloudflare。</b>只有想要「多人同在」或 VR 才需要。現在接的 Cloudflare 連接器自己標示已淘汰，也沒有部署功能，搬家要你那邊動手。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>沒查證的</h2>
+  <ul>
+    <li>被擋的網站（Kenney、Poly Haven、Quaternius、ambientCG）的授權頁，都只從搜尋結果確認。</li>
+    <li>手機上的效能：沒有人實際量過，報告裡的都是推估。</li>
+    <li>Hugging Face 上任何一個工具的實際品質：一個都沒叫，沒有花你的額度。</li>
+    <li>高斯潑濺的渲染器在我們頁面的沙盒裡跑不跑得起來：沒測。</li>
+    <li>Atlas 的官方價目和條款、GSAP（一個動畫套件）的授權全文。</li>
+  </ul>
+</section>
+
+<footer>
+  完整版（含每一項的出處網址、檔案大小、怎麼拿）在 repo 的 <code>metaverse/來源/網路資源調查_2026-12-18.md</code>。這次調查只讀不寫：沒有註冊任何帳號、沒有生成任何東西、沒有送出任何個人資料。
+</footer>
+
+</main>
+</body>
+</html>

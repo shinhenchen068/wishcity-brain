@@ -1,0 +1,596 @@
+{
+ "讀取時間_台北": "2026-12-18 16:56",
+ "班夾": "1gFpOOWQ46im9-ldUXo1FT_LigpPEljTx",
+ "班規檔": {
+  "title": "00_班規與題材單_v3.md",
+  "id": "1P8chzxaN1jZP-ZbyYXVfIw_bhtR4wbnG"
+ },
+ "題材單": [
+  {
+   "編號": "01",
+   "題材": "18_星艦設計科技工坊",
+   "描述": "設計和組裝星艦的工坊：40×24 公尺的拱頂大棚廠、12 公尺高的拉門、兩側兩層樓的側翼、後面 30 公尺寬的起降坪、屋頂上一座吊車塔"
+  },
+  {
+   "編號": "02",
+   "題材": "19_科技工坊",
+   "描述": "一般的科技研發工坊：L 形平面的三層樓、綠屋頂上六個天窗和四片太陽能板、屋角一個玻璃觀測圓頂"
+  },
+  {
+   "編號": "03",
+   "題材": "20_星艦_曉光號",
+   "描述": "小型探索艦：細長船身、圓船頭和橢圓駕駛艙窗、兩片後掠翼、一大兩小三個噴口、一片垂直尾翼"
+  },
+  {
+   "編號": "04",
+   "題材": "21_新形態機械科技工坊",
+   "描述": "做新形態機械的工坊：30×20 公尺的兩層大廳、五道鋸齒天窗、8 公尺寬的捲門、右邊一個直徑 15 公尺的圓形測試場"
+  },
+  {
+   "編號": "05",
+   "題材": "22_機械_蛛行機",
+   "描述": "六隻腳、腳尖有輪子的機器人：可以走也可以滾，頭頂一個相機圓頂，前面兩支夾爪手臂"
+  },
+  {
+   "編號": "06",
+   "題材": "23_願城報社印刷坊",
+   "描述": "報社的印刷坊：36×14 公尺的兩層磚樓、紅瓦斜屋頂、右端一支高煙囪、左邊有雨棚的卸貨台"
+  },
+  {
+   "編號": "07",
+   "題材": "24_星艦_星燈號",
+   "描述": "中型貨運艦：扁水滴形船身、泡泡駕駛艙、四片短摺翼、肚子下面兩個圓貨艙"
+  },
+  {
+   "編號": "08",
+   "題材": "25_小郵差的郵差站",
+   "描述": "18×10 公尺的一層半小屋、藍石板陡屋頂、右前角一座圓鐘塔、黃色拱門"
+  },
+  {
+   "編號": "09",
+   "題材": "26_畫風管理室",
+   "描述": "28×16 公尺的單層工作室、三道朝北的鋸齒天窗、六片落地玻璃的正面、四根細柱的門廊、色環形的圓窗"
+  },
+  {
+   "編號": "10",
+   "題材": "27_星艦_夜燕號",
+   "描述": "小型信使艦：飛鏢形船身、分岔的雙尾、兩片前掠短翼各帶一個引擎艙"
+  },
+  {
+   "編號": "11",
+   "題材": "28_大菜園溫室",
+   "描述": "40×14 公尺的拱頂玻璃溫室、十二道白鋼拱、左前角一間磚造小屋、右邊三個雨水桶"
+  },
+  {
+   "編號": "12",
+   "題材": "29_機械_摺翼車",
+   "描述": "會變形的兩人座小車：泡泡座艙、兩片翼板摺在車頂、車尾一個螺旋槳環"
+  },
+  {
+   "編號": "13",
+   "題材": "30_重型蟲蟲研究所",
+   "描述": "26×18 公尺的兩層混凝土樓、屋頂左半一個 8 公尺的深色玻璃圓頂、黃色警示條紋門框的鋼門、四角各一根扶壁柱"
+  },
+  {
+   "編號": "14",
+   "題材": "31_星艦_彩虹號",
+   "描述": "大型客運艦：長圓筒船身、頂上一片平甲板、兩側各十個圓舷窗、船尾十字排列的四片尾翼和一圈六個噴口"
+  },
+  {
+   "編號": "15",
+   "題材": "32_命名牌牌牆廣場牌樓",
+   "描述": "12 公尺寬、9 公尺高，兩根紅圓柱、三層灰瓦翹簷、兩側各一個小門洞"
+  },
+  {
+   "編號": "16",
+   "題材": "33_收橋碼頭候船亭",
+   "描述": "8 公尺寬的八角亭、八根細木柱、兩層青綠瓦尖頂、架高 1 公尺的木平台和三階寬踏步"
+  },
+  {
+   "編號": "17",
+   "題材": "34_星艦_拾穗號",
+   "描述": "中型研究艦：扁圓盤主船身、中間隆起的圓頂和一圈感測環、圓盤下面掛兩支細長艙"
+  },
+  {
+   "編號": "18",
+   "題材": "35_卡牌部帳房",
+   "描述": "16×16 公尺的兩層方樓、酒紅瓦的四角攢尖屋頂、正門兩根圓柱、門上一個鐵欄杆小陽台"
+  },
+  {
+   "編號": "19",
+   "題材": "36_機械_潛行蛙",
+   "描述": "水陸兩用的蛙形機器人：小貨車大小的圓身體、四條彎腿和寬蹼腳、頭頂兩顆圓頂感測眼、尾巴一對噴口"
+  },
+  {
+   "編號": "20",
+   "題材": "37_雲上纜車站",
+   "描述": "24×12 公尺的兩層站房、微彎的白色長屋頂、八片玻璃的正面、右邊伸出 8 公尺的上層月台、左端一座 14 公尺高的鋼塔"
+  },
+  {
+   "編號": "21",
+   "題材": "38_願城夜市攤棚",
+   "描述": "18×8 公尺的開放式單層棚、紅白帆布的弧形棚頂、八根圓木柱、後牆一排六個木櫃檯各掛一盞紙燈籠"
+  }
+ ],
+ "題材夾": [
+  {
+   "夾名": "01_燈橋",
+   "夾id": "1MqVHwbYa9su9k0gZRynFYnmdN1VPvjVB",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "lantern_bridge.glb",
+     "id": "1aBhSYpBaaP7nLzf6I5rvgDNJxPgieIZk",
+     "bytes": 3193888
+    }
+   ],
+   "說明檔id": "1nFG67ls1oQFEQgJb65Q7DmQ-jyqi6KN0",
+   "是什麼": "掛著紙燈籠的木造拱橋，橋頭左邊石燈籠、空白告示牌、繡球花；對岸亮窗小鎮、日出、湖面晨霧（glb 不含湖、山、霧）",
+   "尺寸": "橋長 24 m、橋面寬 4.6 m、拱高 1.0 m；欄杆柱共 22 支、紙燈籠 22 盞（說明內為推算值）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/UzMYMu68H3Jfpx7fyCFiBj",
+   "哪裡還不像": "橋太平太長（參考圖橋較短、拱較高）；燈籠太多；木頭太新；對岸小鎮是積木。（互動頁僅願主可開）",
+   "夾連結": "https://drive.google.com/drive/folders/1MqVHwbYa9su9k0gZRynFYnmdN1VPvjVB"
+  },
+  {
+   "夾名": "02_螺旋木構空中花園塔",
+   "夾id": "1jJzjEJx2ETVBtl9uf3mCMaHoIb5Akgho",
+   "完成": false,
+   "缺": "Drive 上沒有 .glb 也沒有 .blend：模型 14.1 MB（407,504 三角面）、.blend 7.5 MB 超過連接器約 7 MB 上限，只在對話裡交給願主，未上傳",
+   "glb": [],
+   "說明檔id": "1hEzYF0YH8wkXWB_-5shbUMZ1hkbInQ-5",
+   "是什麼": "十二根膠合木柱圍成樹幹、中間發光玻璃核心，木棧道一圈一圈斜繞往上，頂部一圈種樹大平台",
+   "尺寸": "塔高 63 m、平台直徑 25 m（推算值）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/WkubH247F1zv3z32YLimdd",
+   "哪裡還不像": "植物像盆景/多面體；樹枝狀斜撐不分岔；玻璃核心只有直框橫框；坡度太陡（A 圈約 23%、B 圈約 31%）。更正版為準；初版說明檔 id 19sSQmifoBIj-4UpCGOBdqS5VM07eFM8C 誤寫 glb 在夾裡",
+   "夾連結": "https://drive.google.com/drive/folders/1jJzjEJx2ETVBtl9uf3mCMaHoIb5Akgho"
+  },
+  {
+   "夾名": "03_蓮花太陽能亭",
+   "夾id": "1Dyjvfqna9uC7lck-YgXOl9t8xFzHC0Xr",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "lotus_solar_pavilion.glb",
+     "id": "1QLb8UlT36plEjctWmCz_ROAdgf6UlysJ",
+     "bytes": 2404780
+    }
+   ],
+   "說明檔id": "1L8itTu2jk1sSjaicBbYTE0rMDcij2BB_",
+   "是什麼": "錦鯉池上的一朵玻璃蓮花：圓形石平台、花苞（上半太陽能板、下半玻璃）、八片船形花瓣加正面拱門花瓣、左邊白石拱橋",
+   "尺寸": "石平台直徑 15 m、木甲板 12.6 m、圓亭 7.3 m、花苞尖頂離甲板 8.75 m、花瓣張開總寬約 22 m、石拱橋 8.3×2.3 m（以沙發寬 2.2 m 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/4zeWJzwhmfAL13MJ7Lsbmh",
+   "哪裡還不像": "玻璃像鐵絲籃（斜菱形格）；花苞偏瘦偏尖；花瓣偏瘦尖、左右一樣長",
+   "夾連結": "https://drive.google.com/drive/folders/1Dyjvfqna9uC7lck-YgXOl9t8xFzHC0Xr"
+  },
+  {
+   "夾名": "04_風光燈塔",
+   "夾id": "1DIP6DEXP3JONfhu-jMkiB3_sxiYLIb8g",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "wind_solar_lighthouse.glb",
+     "id": "1OWRlNDqEL2WdEJeN9TN9Anpd8WLVfwlm",
+     "bytes": 4470896
+    }
+   ],
+   "說明檔id": "1Xagj0dbjW-OtRYcq0YTTONv4uWoRouC5",
+   "是什麼": "立在岩岬上的燈塔：四方錐塔身貼太陽能板、兩條銀色螺旋葉片繞塔、塔腳八角玻璃圓廳（glb 無海與天空）",
+   "尺寸": "桅杆頂離圓廳地面約 38 m；塔身 4.6–28.8 m，塔腳寬約 5.6 m、塔頂寬約 2.2 m；八角圓廳對邊約 10 m",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/RrohB6L7ny1SnPuQE3uNGh",
+   "哪裡還不像": "天空是雜訊花紋像豹紋；太陽是一大團白光；海幾乎是黑的",
+   "夾連結": "https://drive.google.com/drive/folders/1DIP6DEXP3JONfhu-jMkiB3_sxiYLIb8g"
+  },
+  {
+   "夾名": "05_橋上圖書館",
+   "夾id": "1tHWp1UVHjMvvDsTHKUevx4MLpV-Dnm9v",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "canal_bridge_library.glb",
+     "id": "1Ii8hK2XE8v_2YlzMli7mxYRG6JJ1l9qj",
+     "bytes": 2833204
+    }
+   ],
+   "說明檔id": "1l2F-tqHqN3W62Dt1LFk3USPKD2Zk7SSu",
+   "是什麼": "跨在運河上的玻璃閱讀長廊：黑鋼框、拱形玻璃頂、整排書架、下方磚拱（glb 只有長廊本體，運河與周邊建築不含）",
+   "尺寸": "長廊全長 13 m、進深 2.3 m、玻璃牆高 2.45 m；磚拱跨度 9.15 m、拱高 0.95 m；樓板離水面 1.75 m（以坐姿頭高 1.28 m 推算，參考圖透視本身不一致）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/9WySMbpBeeYzYg7CeXahuq",
+   "哪裡還不像": "乾淨 3D 色塊感；四個人是素面人形；玻璃牆太乾淨",
+   "夾連結": "https://drive.google.com/drive/folders/1tHWp1UVHjMvvDsTHKUevx4MLpV-Dnm9v"
+  },
+  {
+   "夾名": "06_零碳車站",
+   "夾id": "1fCkesGpG1ZLhaq8qmFK6L2kVCq7ZfFz3",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "zero_carbon_station.glb",
+     "id": "14_Bf3UMjNYvdua8U6b2Nx789s41zzCAW",
+     "bytes": 6025208
+    }
+   ],
+   "說明檔id": "1osEoyRWAbGSD-LpEBpfP4s-6mIL5LiRz",
+   "是什麼": "清晨火車月台：葉形長雨棚（屋頂種草）斜跨月台軌道、底面太陽能板、白色樹狀柱、銀色列車、電梯塔/樓梯/天橋（glb 只有主體，不含山、風機、天空；為塞進上限已減面）",
+   "尺寸": "雨棚長約 77 m、最寬約 15 m；列車 6 節、每節 25 m、寬 3.4 m、車頂高 3.65 m；軌距 2.0 m（照圖，非真實）；電梯塔高約 7.2 m（以相機高 1.5 m 推算，參考圖透視對不起來）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/VuuSx14kmq7DTN1Pruejqs",
+   "哪裡還不像": "屋頂的草像羽毛；太陽能板偏淡偏紫；樹狀柱接雨棚底面生硬",
+   "夾連結": "https://drive.google.com/drive/folders/1fCkesGpG1ZLhaq8qmFK6L2kVCq7ZfFz3"
+  },
+  {
+   "夾名": "07_靜心塔",
+   "夾id": "1U--wNTzqcSuEF8SE6s1sxLK_YJMGSQ6-",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "meditation_tower.glb",
+     "id": "1Wm35AC1KN_GxSppUF2gXQKD8pAlvOXJ_",
+     "bytes": 5519924
+    }
+   ],
+   "說明檔id": "1exCgmJuHVW472ycQaU1wM3ZdzqEgozBY",
+   "是什麼": "清晨松林裡的圓塔：厚木環一圈圈疊上去、環間整圈落地玻璃、每層種樹、中間圓天井、一樓佛堂（坐佛）與螺旋梯、乾砌石圓基座",
+   "尺寸": "木環外半徑第 1 圈 8.61 m→第 4 圈 7.64 m；木環頂面高 4.45/8.01/12.04/15.89/19.75 m（第 5 圈與屋頂為猜）；石基座半徑 9.05 m、高 0.37 m；坐佛約 2.1 m（以行人 1.6–1.7 m 推算，塔可能更高）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/NHdF2mND5HNRd9rvLh4KRh",
+   "哪裡還不像": "木環比參考圖薄、顏色淡平；沒有光束；室內樹像圓球盆栽。另：2–4 樓樓梯穿過樓板沒開洞（未解）",
+   "夾連結": "https://drive.google.com/drive/folders/1U--wNTzqcSuEF8SE6s1sxLK_YJMGSQ6-"
+  },
+  {
+   "夾名": "08_太陽能瓦寶塔會館",
+   "夾id": "1JUtH8sx7nuYWx426ACgWmU1EQ3vEQpJ-",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "solar_pagoda_hall.glb",
+     "id": "1m4UKvx_GISpAl_CbNcGFMs3ADQ14O_sF",
+     "bytes": 3686832
+    }
+   ],
+   "說明檔id": "1MgyVLYYvQsismdyFLwJpCC73mCw0NcO1",
+   "是什麼": "黃昏的社區會館：兩層飛簷（下披簷、上歇山頂）鋪藍色太陽能板、四角上翹、紅褐木柱、一樓格扇窗透暖光、七盞紅燈籠、儲能櫃、充電柱",
+   "尺寸": "一樓柱列面寬 12.2 m、進深 9.0 m、柱頂 3.65 m；石台基高 0.70 m；脊頂約 8.8 m；下層披簷屋面 15.3×12.1 m、上層 12.1×8.9 m（以兩長者身高 1.6 m 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/5krfZaHJHcDA3FbxaSLcAr",
+   "哪裡還不像": "屋頂左端比參考圖多伸出、左半邊較低（原圖左右不對稱）；瓦壟稀、簷口無瓦當；太陽能板分塊露瓦",
+   "夾連結": "https://drive.google.com/drive/folders/1JUtH8sx7nuYWx426ACgWmU1EQ3vEQpJ-"
+  },
+  {
+   "夾名": "09_願城日誌圖書館",
+   "夾id": "1QYj8BtylYLHfD3YYM-hw001Fn1LLEFAP",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "journal_library.glb",
+     "id": "1wBUXqXO6SQTMZm1B9d1o9-YsuajK93o0",
+     "bytes": 611464
+    }
+   ],
+   "說明檔id": "1h5VmwwtqLh8_Gq97pTSJRWYVNLZKrrh0",
+   "是什麼": "願城地圖上像小教堂的小圖書館（石牆、藍灰石板瓦、正面山牆圓花窗、木門廊），加戶外讀書角、石板小路與六盞提燈",
+   "尺寸": "整棟佔地約 12×8 m；主屋寬 5.2 m、深 6.6 m、簷口 5.4 m、屋脊 8.1 m；小尖塔塔尖 10.1 m。注意：前景書桌與提燈照圖面大小建模，比例約為真實的 2.5–4 倍（桌面 3.6×4.8 m），說明建議 08_戶外書桌_ReadingNook 群組縮到約 0.4×",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/EmhSiJyPzYLMsBnY99SQwp",
+   "哪裡還不像": "石牆是整齊程式紋理像磚；屋瓦偏灰紫少藍；常春藤是一團葉片。（定稿為正交投影：俯角 21°、相機轉到正面右側 42°，「背面」是猜的）",
+   "夾連結": "https://drive.google.com/drive/folders/1QYj8BtylYLHfD3YYM-hw001Fn1LLEFAP"
+  },
+  {
+   "夾名": "10_願城風車農場",
+   "夾id": "1KGIasjK8k6N0pwCfjC9xvpzqwzx2qJ5o",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "windmill_farm.glb",
+     "id": "1dP1086Rn9qZvEWK1MfSVUU9PsL5BJJMA",
+     "bytes": 4835348
+    }
+   ],
+   "說明檔id": "1xoyd5geOdKMfbJEmRqJGSnIIIhzRk4bQ",
+   "是什麼": "整座山丘農場（不是單棟）：三座石風車（紅木瓦帽）、紅穀倉、麥田梯田、菜園、薰衣草田、圍籬土路、石拱橋、石屋；glb 含地形、風車（無葉片）、穀倉、石屋、橋、田、圍籬、樹、石，不含遠山、天空、葉片、炊煙",
+   "尺寸": "農場範圍約 88×73 m；山頂 12 m、河面 3.5 m（自定）；中間風車塔身 8.35 m（連帽約 12 m）；穀倉 9.0×7.0 m、屋脊 6.0 m；石屋 5.6×5.4 m；石拱橋長 8.3 m；樹 192 棵（以山頂每公尺 17 px 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/1jnN9VkRVvmtp3hhCDj21A",
+   "哪裡還不像": "山看起來是扁的（高差只有 8.5 m）；房子比參考圖「俯」；遠山只是平面佈景板。注意：地形只依參考相機視角重建，山的背面沒有（直接斷掉）",
+   "夾連結": "https://drive.google.com/drive/folders/1KGIasjK8k6N0pwCfjC9xvpzqwzx2qJ5o"
+  },
+  {
+   "夾名": "11_願城市集廣場",
+   "夾id": "1mNbuzpYCykdwEjCPk_9P-nDEoe2vN5Zi",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "market_plaza.glb",
+     "id": "1VLha1HkHJgw7psKGRTpyEH1s909366UU",
+     "bytes": 2765928
+    }
+   ],
+   "說明檔id": "10ga6_76wQZlZI8BK6PbSu1lfsPh650px",
+   "是什麼": "整座市集廣場：圓形石板廣場、三層噴水池（八個花盆）、四個條紋棚攤子、半木造房屋、小河與石拱橋、十二隻有翅小精靈（glb 無樹葉、燈）",
+   "尺寸": "廣場直徑約 16 m；噴水池外徑 4.06 m、頂 2.33 m；攤子寬約 2.55–3.35 m；石拱橋段長 3.6 m、寬 1.32 m；小精靈 1.21–1.59 m（以精靈 1.45 m 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/UEBUd1ey6xTmcAB4WSe9Bi",
+   "哪裡還不像": "質感乾淨像黏土；房子只是簡單方盒加屋頂；攤子棚布是平板",
+   "夾連結": "https://drive.google.com/drive/folders/1mNbuzpYCykdwEjCPk_9P-nDEoe2vN5Zi"
+  },
+  {
+   "夾名": "12_願城案源港",
+   "夾id": "1spfihEnp8W42eQI02Rk7M1qmMuSxoxgb",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "case_harbor.glb",
+     "id": "1CoQK8vogOEIKuSqewJVy7A3ng3Tlrlln",
+     "bytes": 3158592
+    }
+   ],
+   "說明檔id": "1b-29m1eOrA1gOe_1u3y6edkQpOBX-iOZ",
+   "是什麼": "小港口：石碼頭加兩座木棧橋、三艘貨船、紅倉庫、吊桿、紅白燈塔、山坡小村（glb 無樹葉、燈、天空佈景、水面反光）",
+   "尺寸": "畫面橫向約 43 m；石碼頭比海面高 1.6 m；主棧橋長約 19 m、寬約 4 m；燈塔塔尖 8.95 m；紅倉庫 6.6×7.1 m、屋脊 6.5 m；船 12.2×3.8 / 9.5×3.0 / 6.8×2.1 m（自選比例 1 m≈35 px，願城地圖若定了港口大小要重新縮放）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/3vGZqYZBRzgU4XKPK9U9dd",
+   "哪裡還不像": "房子太素；房子朝向比參考圖轉得多；倉庫正面太亮",
+   "夾連結": "https://drive.google.com/drive/folders/1spfihEnp8W42eQI02Rk7M1qmMuSxoxgb"
+  },
+  {
+   "夾名": "13_星艦工坊_溫室星艦花園",
+   "夾id": "1qMo3UPmh2YsjTXwb3n8HfaD-Oz2rCHE7",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "greenhouse_starship.glb",
+     "id": "1KG26CVFRP6pHmUWR-lgvopFjMWOWHnmJ",
+     "bytes": 3417632
+    }
+   ],
+   "說明檔id": "1T9-RJk-XwZIFfFw-Hsf4oNh6FpCbdFys",
+   "是什麼": "停在港口的溫室星艦：低矮銀白船身、大玻璃罩（水耕塔與樹）、左側玻璃登船廊橋、左上雙環頂篷",
+   "尺寸": "船長 84 m、船寬 30 m；甲板離水面 7 m；玻璃罩從甲板高 16.5 m；廊橋玻璃管直徑 3.5 m、長 55 m（推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/Je6rSNV6F8Y8D6ZYHg2owy",
+   "哪裡還不像": "玻璃罩偏扁長像溫室棚架；船身沒有面板線；花園是積木。（互動頁僅願主可開；說明檔結尾被截斷）",
+   "夾連結": "https://drive.google.com/drive/folders/1qMo3UPmh2YsjTXwb3n8HfaD-Oz2rCHE7"
+  },
+  {
+   "夾名": "14_星艦工坊_飛船花園平台",
+   "夾id": "1ywMMlXuRZmP3OnqCZz_ie4xPyVVx1y50",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "airship_garden.glb",
+     "id": "1QNpp9gZkyP_19VwcCzTWU2VhwCfLh0Wx",
+     "bytes": 4256716
+    }
+   ],
+   "說明檔id": "1VMcdkQAYPRqFjm8Kk4Te1YbKB2d8PYTD",
+   "是什麼": "浮在城市上空的花園飛船：銀白碗形船身、玻璃溫室、大樹、花頂圓形觀景廳、三座風機、下方四個推進器",
+   "尺寸": "船身長 42.4 m、寬 28 m、深 6 m；玻璃溫室 13.2×11 m、高 6.9 m；大樹約 11 m；觀景廳直徑 10 m（以人高 1.7 m 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/19jqLo1gmh3HD8fsCq8oMB",
+   "哪裡還不像": "船身是平平的淺灰紫；溫室框是白色粗格；大樹是多面體。（glb 顏色為壓平的代表色）",
+   "夾連結": "https://drive.google.com/drive/folders/1ywMMlXuRZmP3OnqCZz_ie4xPyVVx1y50"
+  },
+  {
+   "夾名": "15_星艦工坊_雲上觀測平台",
+   "夾id": "1lkSup5wYYn9e7sy7fJ1Q6EFyQh2Xo0sE",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "cloud_observatory.glb",
+     "id": "1LPbvUB97Iby5OvFiDbLD1zBwGc4Goo4F",
+     "bytes": 2724692
+    }
+   ],
+   "說明檔id": "1n9nJENz3s9n6Ea2bVVq63FPFIM3UcQO5",
+   "是什麼": "以五條纜繩繫在雲海上的觀測平台：橢圓甲板、三層疊起、玻璃觀測圓頂與望遠鏡、兩根掛帆桅杆、風鈴（glb 含平台、人、植物、五條纜繩；無雲海）",
+   "尺寸": "甲板長約 59 m；第一層拱窗大廳直徑 21.2 m；觀測圓頂直徑 14.8 m、頂端離甲板約 18.7 m；桅杆頂離甲板 15.3 / 21.2 m（以成人 1.7 m 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/1T1Uc5hHNCRyJGeKTNgP36",
+   "哪裡還不像": "船體是圓盤圓筒疊起來像積木；玻璃大廳裡幾乎是空的；太陽帆偏淡半透明",
+   "夾連結": "https://drive.google.com/drive/folders/1lkSup5wYYn9e7sy7fJ1Q6EFyQh2Xo0sE"
+  },
+  {
+   "夾名": "16_星艦工坊_軌道溫室環",
+   "夾id": "1XmuI1Xt3Kark9oFr3NqVwkJ3waoroOg1",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "orbital_greenhouse_ring.glb",
+     "id": "1-GD32KibGOqntBEPteUJQGdvhhkBbkh3",
+     "bytes": 2671944
+    }
+   ],
+   "說明檔id": "1PC6nJEiPBpGgTTRFRa9NbDSox7O74npq",
+   "是什麼": "環繞城市上空的環形溫室：玻璃管彎成大圓、內有山丘與樹、綠色生長燈窗環、八道大鋼箍、四根輪輻接中樞",
+   "尺寸": "環直徑約 540 m（管中心線）；玻璃管直徑約 54 m；中樞大碟直徑約 73 m；中樞自桅杆頂到天線尖約 165 m（以樹高 12 m 推算）",
+   "朝向": "環放平（水平）、圓心在原點（說明原文「放平、圓心在原點」；座標軸與正面朝向未寫）",
+   "互動頁": "https://claude.ai/artifact/NfC2nmY7k4G6w24rZqMKNW",
+   "哪裡還不像": "玻璃是霧霧的一層；樹是圓錐蛋形色塊；綠燈窗像一格一格的 LED 色塊",
+   "夾連結": "https://drive.google.com/drive/folders/1XmuI1Xt3Kark9oFr3NqVwkJ3waoroOg1"
+  },
+  {
+   "夾名": "17_星艦工坊_綠屋頂天文台",
+   "夾id": "1nL0_chY0OYNSyrRejIegYw0AfQn5jHKT",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "rooftop_observatory.glb",
+     "id": "1gU2Lcjls8cX4jeYGMcocv2iVNo8cfe-H",
+     "bytes": 5914792
+    }
+   ],
+   "說明檔id": "1_F7jzUtYQ-pUd_j66zDSMdP_ixj7zfj4",
+   "是什麼": "綠屋頂小天文台：銀色圓頂（可滑開）、銅色望遠鏡、露台三腳折射望遠鏡、五個人、花台與燈串（glb 只有主體，無城市與天空）",
+   "尺寸": "圓頂直徑約 5.0 m；圓頂頂點離露台約 5.2 m；鼓座半徑約 2.42 m；花台高 0.55 m；欄杆高 1.08 m（以成人頭高 23 cm 推算）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/BEmHZx7wb1pdB4XyUfYR62",
+   "哪裡還不像": "最大差別是人（素面人偶）；圓頂是均勻藍灰色、接縫太整齊；前景望遠鏡鏡筒反光不夠亮",
+   "夾連結": "https://drive.google.com/drive/folders/1nL0_chY0OYNSyrRejIegYw0AfQn5jHKT"
+  },
+  {
+   "夾名": "18_星艦設計科技工坊",
+   "夾id": "1AOWmyU6RbkEPlsuOV2u8PwOMVe5MQzxR",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "18_星艦設計科技工坊.glb",
+     "id": "1h4hGFflNYSY9boXeNf5v6u6OMR_vcU00",
+     "bytes": 884188
+    }
+   ],
+   "說明檔id": "1WvRJAlCkrv86HZAMKeSSkCWZRHKGQuJO",
+   "是什麼": "設計和組裝星艦的工坊：拱頂大棚廠、拉門、兩側翼、架高三圓起降坪、左側翼屋頂吊車塔（室內與底面沒做，棚廠是實心）",
+   "尺寸": "棚廠 40 m 寬×36 m 深（規格 24 m，改取 36）；兩側翼各 8 m 寬、全寬 56 m；拱頂最高 17.2 m；拉門 16.2×14.6 m；起降坪 48×23.7 m、高 11.2 m；吊車塔頂 22.3 m（腳本數字，部分為判斷取值）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/KnG8LqNqfoaeS3pid5XDjg",
+   "哪裡還不像": "屋頂形狀（設計圖為往後往兩邊低下去的圓頂感，我的是直筒）；起降坪與透視圖差最多；門框較簡單；細節與材質太乾淨平",
+   "夾連結": "https://drive.google.com/drive/folders/1AOWmyU6RbkEPlsuOV2u8PwOMVe5MQzxR"
+  },
+  {
+   "夾名": "19_科技工坊",
+   "夾id": "1Zy1UUakVWsmfYJEffN4ZAOczsOjTMY7T",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "19_科技工坊.glb",
+     "id": "14q8j1cgb76eukAHHH14PAXhb6NduSGQb",
+     "bytes": 700924
+    }
+   ],
+   "說明檔id": "1gsQmRWMTYppTyB9hPi7oDnkFWZhjdIoD",
+   "是什麼": "一般科技研發工坊：L 形平面三層樓、綠屋頂（6 天窗、4 太陽能板）、屋角玻璃觀測圓頂（室內沒做，房子實心）",
+   "尺寸": "主棟 27.6×9 m；左翼寬 8.8 m、比主棟正面多伸出 8 m（左側牆全長 17 m）；簷頂 11.1 m；玻璃圓頂直徑 6.5 m、最高點離地約 15.9 m（照圖以三層樓約 11 m 換算；左翼 8 m、主棟深 9 m 是折衷取值，非量出）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/WHdxXiP1k4UwqRCh8nESMf",
+   "哪裡還不像": "透視構圖（圓頂位置、兩棟長短比與設計圖不同）；窗是空的平玻璃；綠屋頂是平面色塊；白牆無分板線；磚縫只在算圖有，glb 是單色",
+   "夾連結": "https://drive.google.com/drive/folders/1Zy1UUakVWsmfYJEffN4ZAOczsOjTMY7T"
+  },
+  {
+   "夾名": "20_星艦_曉光號",
+   "夾id": "189ChEZLJW5JceTZnexo84I1CVICM9uL9",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "20_星艦_曉光號.glb",
+     "id": "1PeGN2bNgmyVw2O3G5wHdazEsdloZReUn",
+     "bytes": 1189312
+    },
+    {
+     "title": "20_星艦_曉光號_v2刻線.glb",
+     "id": "1qWHKw8Yo-M6CrMVyDN0wWrygTD65m1TT",
+     "bytes": 2823024
+    },
+    {
+     "title": "20_星艦_曉光號_v3可開.glb",
+     "id": "1Od7MsnMDJi1TzMZerXQ9xVAVcfr2BDLu",
+     "bytes": 2524424
+    }
+   ],
+   "說明檔id": "1If-8V0qih7xrYy2bpv-DYT2w2TA7TNGJ",
+   "是什麼": "小型探索星艦：細長船身、圓船頭與橢圓駕駛艙、兩片後掠翼（翼尖推進艙）、一大兩小噴口、一片垂直尾翼。三個版本：v1 光滑、v2 刻線、v3 可開（最新；艙蓋與駕駛艙罩有關/開兩個姿勢）。另有 01_v2刻線版_說明（16_GjuRwX87ThcnWKz0FfUktQfF0CnUlj）、02_v3可打開版_說明（1ZGGPbr43yjDrytbEp0zWam6LuyUULq4C）",
+   "尺寸": "全長 30 m（自定比例尺，規格沒給）：船殼 27.2 m、寬 4.5 m、高 3.1–3.4 m；含推進艙翼展 17.7 m；垂直尾翼頂離中線 5.3 m",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/4Tt8UN8Zbbybqs6Ach5DnM",
+   "哪裡還不像": "透視那組差最多（設計圖機翼又大又靠前、船身短胖）；駕駛艙無框無內部；船殼太新太空（v3 已開艙但內部空）；沒做水平小尾翼。互動頁同網址已換成 v3",
+   "夾連結": "https://drive.google.com/drive/folders/189ChEZLJW5JceTZnexo84I1CVICM9uL9"
+  },
+  {
+   "夾名": "21_新形態機械科技工坊",
+   "夾id": "1e-AB7g6P5HOvfpG55HlKUrssSZq8sq-j",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "21_新形態機械科技工坊.glb",
+     "id": "1gkLuFMx4vOiS32-K6LHD0jLPe1ryflCJ",
+     "bytes": 400300
+    }
+   ],
+   "說明檔id": "16ZSIdAGYb2NAA1KT8PwadgkiQ7pUflnc",
+   "是什麼": "做新形態機械的工坊：空心大廳（牆厚 0.35 m）、五道鋸齒天窗、8 m 寬捲門（關/開兩個姿勢）、右側 15 m 圓形測試場、左前屋角短吊臂",
+   "尺寸": "大廳 30×20 m、牆頂 12.35 m、基座 1.3 m；捲門 8×5.75 m；鋸齒尖頂 14.5 m；測試場半徑 7.5 m、台高 1.5 m；吊臂立柱 3 m、臂長 5 m（高度為照圖量測取值）",
+   "朝向": null,
+   "互動頁": "https://claude.ai/artifact/BmfT8s4K82CyPRevWzfFh9",
+   "哪裡還不像": "屋頂比設計圖尖高、山牆用玻璃（設計圖透視為混凝土）；測試場形狀與位置不同；大廳內部是空的；牆面單色平面；吊臂較細。（互動頁網址在 01_互動檢視頁連結.md，id 1WPt57lIXMlvs4C8GWNI-VQmXryLHlCFj；說明檔本文該行沒寫網址）",
+   "夾連結": "https://drive.google.com/drive/folders/1e-AB7g6P5HOvfpG55HlKUrssSZq8sq-j"
+  },
+  {
+   "夾名": "22_機械_蛛行機",
+   "夾id": "1E_wJqVrAn7eyAt4k6NtKSMudIMxXy91t",
+   "完成": true,
+   "缺": null,
+   "glb": [
+    {
+     "title": "22_機械_蛛行機.glb",
+     "id": "1jsL1bbUIdsstpadxkPMxDFJ3znnZCxi6",
+     "bytes": 472172
+    }
+   ],
+   "說明檔id": "1YLzWRFyW8NPED5N5eglKQReaW15kFzY2",
+   "是什麼": "六支腳、腳底有輪子的機器：低圓的薄荷綠身體、深灰關節、頂上一個寬鏡頭罩、車頭兩支工具手臂加橘色夾爪、背上兩片打得開的翼板（關/開兩個姿勢，底下是深 0.26 m 的凹艙）。25 個物件、16,006 個三角形",
+   "尺寸": "身體長 3.30、寬 2.00、背面最高 1.92；鏡頭罩半徑 0.45、罩頂離地 2.42；翼板打開最高 2.58；含手臂全長 5.29、含輪子全寬 4.30；輪子半徑 0.29（規格只說「小車大小」，都是來源照設計圖比例估的；沒有給任何動作的數字）",
+   "朝向": "說明寫 Blender 座標：夾爪尖 y=−3.00（車頭朝 −y）；glb 載入後車頭朝 +z（第 21 班量的）",
+   "互動頁": "https://claude.ai/artifact/XFwWExSHhDu9Rz2fnXFgZn",
+   "哪裡還不像": "身體太圓滑（沒有稜角、分板、輪拱）；腳是方管加圓柱、腳底像推車腳輪；翼板比設計圖短、內面只有兩條肋；工具手臂簡化；細節少；綠色偏暗偏飽和",
+   "夾連結": "https://drive.google.com/drive/folders/1E_wJqVrAn7eyAt4k6NtKSMudIMxXy91t",
+   "記錄時間_台北": "2026-12-19 17:2x（第 21 班列班夾時看到；夾 15:49 開、glb 16:02 傳完）"
+  },
+  {
+   "夾名": "合作_星澈×FABLE_星圖台",
+   "夾id": "1ob6PFnSzEPLMbJ2cJmGEuS59ODu9h9u5",
+   "完成": false,
+   "缺": "沒有〈00_說明〉檔（只有 00_給星澈的接手說明、01_更正、02_補傳完成 三份交接文件，id 142ZqvTovfrLSFspKYYc0AbiEvAwVrwCI / 1xi_v8mwMmvaVntZytRgBbzyxgKhfsrVM / 1wJ9pyCk04hkZQOvPK-A7J66O1VAcevrz）；更正檔說 glb 未上傳，其後補傳完成，目前 Drive 確有 glb",
+   "glb": [
+    {
+     "title": "星圖台_v0.glb",
+     "id": "1PLUC09BXIgNtbA0WnPdr0dJrW8mUqxZl",
+     "bytes": 787012
+    }
+   ],
+   "說明檔id": null,
+   "是什麼": "原創合作草案（非照設計圖建模）：三階夜藍圓台、中央五環渾天儀、八道星藍肋拱收在金色頂環、十階星橋；地面星圖與漂浮星燈是亂數暫時版，留給星澈",
+   "尺寸": "最外圈直徑 28 m、台面高 1.2 m；渾天儀中心離地 6.3 m；肋拱高 11.6 m；星圖可用範圍半徑 2.2–10.2 m、圓心 (0,0)",
+   "朝向": "正面朝 −y（交接說明原文：圓心在 (0, 0)，正面朝 −y；Y-up/Z-up 未寫）",
+   "互動頁": "https://claude.ai/artifact/WtRF2FiAwt2R8idMUL1Fxx",
+   "哪裡還不像": "暫時亂數星圖；只有 FABLE 一人做；互動頁沒有反光與光暈；無對照對象。（互動頁私人，僅願主可開）",
+   "夾連結": "https://drive.google.com/drive/folders/1ob6PFnSzEPLMbJ2cJmGEuS59ODu9h9u5"
+  }
+ ],
+ "其他夾": [
+  {
+   "夾名": "00_工具包",
+   "夾id": "1vLsicCwXJg0zxskRRuMSobVYZyHw6Vyg",
+   "glb": [],
+   "備註": "無 glb；含 00_工具包說明.md、wc3d_kit.py、make_viewer.py、shot.js、compare.py、viewer_template.html",
+   "夾連結": "https://drive.google.com/drive/folders/1vLsicCwXJg0zxskRRuMSobVYZyHw6Vyg"
+  }
+ ],
+ "備註": [
+  "所有尺寸多為說明檔依比例假設（人高、家具寬等）推算，非真實設計值",
+  "朝向：說明檔均未寫座標軸與正面方向，僅 16 與星圖台有部分描述；glb 預設 Y-up，需實際載入確認",
+  "題材單 v3 的 21 題中 1–5（18–22）已做，6–21（23_願城報社印刷坊 至 38_願城夜市攤棚）尚無夾（2026-12-19 17:2x 第 21 班列班夾時）"
+ ]
+}
